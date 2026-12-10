@@ -1,0 +1,11 @@
+panel_id	first_author_year	pmid	pmcid	doi	year	journal	pathway_short	pathway_family	n_genes	n_mapped_gse13355	n_mapped_gse121212	genes	reported_max_auc
+PS01	Zhao et al. (2026)	42898575	PMC13677919	10.3389/fimmu.2026.1937515	2026	Front Immunol	Integrated ML hub	Other	5	4	5	HPSE;PCLAF;SPRR2C;CARHSP1;SERPINB4	0.986
+PS02	Huang et al. (2026)	41572692	PMC13575954	10.2174/0118715303430490251129080240	2026	Endocr Metab Immune Disord Drug Targets	Treg-related	Immune and inflammatory	5	4	5	CRIP1;FBXW11;CD47;ECH1;H3-3A	0.951
+PS03	Hu et al. (2026)	41606142	PMC12910042	10.1038/s41598-026-37417-x	2026	Sci Rep	Network toxicology	Other	5	5	5	PNP;LCN2;HSPE1;TYMP;CXCR2	1.000
+PS04	Li et al. (2025)	41315413	PMC12753780	10.1038/s41598-025-28457-w	2025	Sci Rep	Disulfidptosis	Programmed cell death	6	6	6	FRK;GYS1;HECW2;MYH10;S100A12;SLC7A11	1.000
+PS05	Xu et al. (2025)	41217566	PMC12605623	10.1007/s10238-025-01916-4	2025	Clin Exp Med	Ribosome biogenesis	Metabolic	6	6	6	MXD1;SCO2;FOSL1;STAT1;LTF;DEPDC1B	>0.80
+PS06	Xu et al. (2025)	40771724	PMC12325318	10.3389/fbioe.2025.1639869	2025	Front Bioeng Biotechnol	Pyroptosis	Programmed cell death	8	8	8	GZMB;AIM2;NOD2;CASP1;NLRP2;PYCARD;CASP4;BAK1	0.999
+PS07	Lyu et al. (2025)	40260094	PMC12011042	10.2147/CCID.S495890	2025	Clin Cosmet Investig Dermatol	Psoriasis-AAA immune	Immune and inflammatory	6	6	6	IL7R;HCLS1;CD3D;ITGAL;CCR7;GBP5	>0.80
+PS08	Deng et al. (2025)	39830966	PMC11740738	10.7717/peerj.18818	2025	PeerJ	Cell senescence	Senescence and stress	4	4	4	CXCL1;ID4;CCND1;IRF7	>0.80
+PS09	Zhao et al. (2024)	39394253	PMC11470069	10.1038/s41598-024-75069-x	2024	Sci Rep	NETs (LASSO-SVM)	Immune and inflammatory	3	3	3	S100A9;CLEC7A;CXCR4	>0.80
+PS10	Liu et al. (2024)	38436011	PMC10909359	10.7717/peerj.17027	2024	PeerJ	m6A methylation	Metabolic	10	10	10	FTO;IGF2BP2;METTL3;YTHDC1;ZC3H13;HNRNPC;IGF2BP3;LRPPRC;YTHDC2;HNRNPA2B1	0.974

@@ -1,0 +1,21 @@
+panel_id	pmid	pmcid	year	journal	family	pathway_label	gse87466_role	n_genes	n_mapped_gse87466	n_mapped_gse193677	genes	missing_87466	missing_193677
+UC01	38303405	PMC10835022	2024	Skin Res Technol	Comorbidity / Other	Psoriasis-UC shared	Discovery	8	8	8	S100A9;PI3;KYNU;WNT5A;SERPINB3;CHI3L2;BMAL2;SLAMF7		
+UC02	39548254	PMC11568168	2024	Sci Rep	Senescence and stress	Cellular senescence	Discovery	6	6	6	TWIST1;IGFBP5;MME;IFNG;ME1;FOS		
+UC03	39414957	PMC11484944	2024	Sci Rep	Immune and inflammatory	Integrative immune	Discovery	8	7	7	B4GALNT2;PDZK1IP1;MCRIP2;REG4;MTMR11;FLJ35024;CD55;CD44	FLJ35024->FLJ35024	FLJ35024->FLJ35024
+UC04	36419192	PMC9685902	2022	Hereditas	Immune and inflammatory	WGCNA immune/ceRNA	Discovery	5	5	4	SLC6A14;TIMP1;IRAK3;HMGCS2;APOBEC3B		SLC6A14->SLC6A14
+UC05	37090740	PMC10113635	2023	Front Immunol	Programmed cell death	Cuproptosis	Discovery	7	7	7	ABCB1;AQP1;BACE1;CA3;COX5A;DAPK2;LDHD		
+UC06	38800594	PMC11122227	2024	J Inflamm Res	Programmed cell death	PANoptosis and autophagy	Validation	5	5	5	TIMP1;TIMP2;TIMP3;IL6;CCL2		
+UC07	36923072	PMC10009563	2023	Ann Transl Med	Programmed cell death	Ferroptosis	Discovery	5	5	5	LCN2;MUC1;PARP8;PLIN2;TIMP1		
+UC08	40361222	PMC12076822	2025	BMC Pharmacol Toxicol	Metabolic	Lactylation	Discovery	3	3	3	S100A11;IFI16;HSDL2		
+UC09	37383675	PMC10296601	2023	Pharmacogenomics Pers Med	Immune and inflammatory	Immune infiltration	Discovery	3	3	3	AQP8;HMGCS2;VNN1		
+UC10	38951638	PMC11217275	2024	Sci Rep	Immune and inflammatory	Multi-cohort ML (13-gene)	Discovery	13	13	13	SYK;CALR;GATA5;FLRT2;IRAK3;DUSP26;SPINK5;PTPN6;LCN2;ASS1;BAK1;VCP;ACTN3		
+UC11	38312708	PMC10835364	2024	Heliyon	Programmed cell death	Cuproptosis	Discovery	4	4	4	AHCYL2;GLTP;SRI;STRADB		
+UC12	38633005	PMC11023725	2023	Mediators Inflamm	Immune and inflammatory	Macrophage-related	Discovery	3	3	2	ENPP1;SLC6A14;HMGCS2		SLC6A14->SLC6A14
+UC13	39915583	PMC11802798	2025	Sci Rep	Comorbidity / Other	Liquid-liquid phase separation	Discovery	7	7	7	HSPB3;SLC16A1;TRIM22;SRI;PLEKHG6;GBP1;PADI2		
+UC14	35959356	PMC9359832	2022	Comput Math Methods Med	Immune and inflammatory	Immune/ML	Discovery	4	4	3	ABCG2;HSPB3;SLC6A14;VNN1		SLC6A14->SLC6A14
+UC15	39148969	PMC11324823	2024	Heliyon	Programmed cell death	Disulfidptosis	Discovery	5	5	5	PDLIM1;SLC7A11;MYH10;NUBPL;OXSM		
+UC16	41700295	PMC12906901	2026	Front Genet	Mitochondrial	Mitophagy	Discovery	3	3	3	CD55;CPT1A;SLC16A1		
+UC17	41890712	PMC13013276	2026	Front Immunol	Metabolic	Lactylation	Discovery	4	4	4	HIF1A;SLC25A12;SLC16A3;PFKFB2		
+UC18	40443529	PMC12119298	2025	Front Mol Biosci	Comorbidity / Other	Asthma-UC shared	Discovery	4	4	4	NOS2;TCN1;CHI3L1;TIMP1		
+UC19	41789070	PMC12956638	2026	Front Immunol	Programmed cell death	PANoptosis	Discovery	6	6	6	ECSCR;IRF1;MMP1;PPARG;S100A8;S100A9		
+UC20	41422315	PMC12722207	2025	Sci Rep	Programmed cell death	Autophagy	Discovery	4	4	4	PEA15;SERPINA1;CASP4;CASP1		

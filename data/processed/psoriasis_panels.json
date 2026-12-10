@@ -1,0 +1,80 @@
+{
+  "PS01": [
+    "HPSE",
+    "PCLAF",
+    "SPRR2C",
+    "CARHSP1",
+    "SERPINB4"
+  ],
+  "PS02": [
+    "CRIP1",
+    "FBXW11",
+    "CD47",
+    "ECH1",
+    "H3-3A"
+  ],
+  "PS03": [
+    "PNP",
+    "LCN2",
+    "HSPE1",
+    "TYMP",
+    "CXCR2"
+  ],
+  "PS04": [
+    "FRK",
+    "GYS1",
+    "HECW2",
+    "MYH10",
+    "S100A12",
+    "SLC7A11"
+  ],
+  "PS05": [
+    "MXD1",
+    "SCO2",
+    "FOSL1",
+    "STAT1",
+    "LTF",
+    "DEPDC1B"
+  ],
+  "PS06": [
+    "GZMB",
+    "AIM2",
+    "NOD2",
+    "CASP1",
+    "NLRP2",
+    "PYCARD",
+    "CASP4",
+    "BAK1"
+  ],
+  "PS07": [
+    "IL7R",
+    "HCLS1",
+    "CD3D",
+    "ITGAL",
+    "CCR7",
+    "GBP5"
+  ],
+  "PS08": [
+    "CXCL1",
+    "ID4",
+    "CCND1",
+    "IRF7"
+  ],
+  "PS09": [
+    "S100A9",
+    "CLEC7A",
+    "CXCR4"
+  ],
+  "PS10": [
+    "FTO",
+    "IGF2BP2",
+    "METTL3",
+    "YTHDC1",
+    "ZC3H13",
+    "HNRNPC",
+    "IGF2BP3",
+    "LRPPRC",
+    "YTHDC2",
+    "HNRNPA2B1"
+  ]
+}

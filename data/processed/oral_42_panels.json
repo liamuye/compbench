@@ -1,0 +1,319 @@
+{
+  "P01": [
+    "EAF1",
+    "NEFL",
+    "VIM"
+  ],
+  "P02": [
+    "NFE2L2",
+    "LIPT1",
+    "SLC31A1",
+    "FDX1",
+    "LIAS",
+    "ATP7A",
+    "PDHB",
+    "MTF1",
+    "DLD",
+    "DLAT",
+    "DBT"
+  ],
+  "P03": [
+    "SERPINA1",
+    "ERLEC1",
+    "VWF"
+  ],
+  "P04": [
+    "BLM",
+    "FOS",
+    "IGFBP3",
+    "PDGFRB"
+  ],
+  "P05": [
+    "CD19",
+    "CXCR4",
+    "FABP4",
+    "FOS",
+    "IGHD",
+    "IL2RG",
+    "PPBP"
+  ],
+  "P06": [
+    "PRKCQ",
+    "CR1",
+    "LYN",
+    "CFI",
+    "CXCL12",
+    "CD19",
+    "CXCL1",
+    "CD27",
+    "CXCR4"
+  ],
+  "P07": [
+    "ALDH2",
+    "DBI",
+    "HMGCR",
+    "OXCT1",
+    "ACAT2"
+  ],
+  "P08": [
+    "PECAM1",
+    "CXCR4",
+    "SELP",
+    "IL2RG",
+    "CD48",
+    "ZBP1"
+  ],
+  "P09": [
+    "LPAR3",
+    "CXCR4",
+    "F3",
+    "MAPK7",
+    "KCNN3",
+    "SYK",
+    "HIF1A"
+  ],
+  "P10": [
+    "FABP4",
+    "ADGRF5",
+    "CWH43",
+    "CLN8",
+    "OSBPL6"
+  ],
+  "P11": [
+    "GSTA4",
+    "GGT6",
+    "SLC7A11"
+  ],
+  "P12": [
+    "ENTPD1",
+    "CYP24A1",
+    "ADA",
+    "TDO2",
+    "OSBPL6",
+    "NUDT15"
+  ],
+  "P13": [
+    "CBR3",
+    "CYP24A1",
+    "SLC25A45",
+    "SSBP1",
+    "TMEM205"
+  ],
+  "P14": [
+    "BCL2L11",
+    "GLDC",
+    "CYP24A1",
+    "COQ2",
+    "MTPAP",
+    "NIPSNAP3A",
+    "FAM162A",
+    "MYO19",
+    "NDUFS1"
+  ],
+  "P15": [
+    "XBP1",
+    "SELL",
+    "ST6GAL1",
+    "IGHG1",
+    "CD79A",
+    "PIM2"
+  ],
+  "P16": [
+    "IRF1",
+    "SLC1A5",
+    "PDE4B",
+    "IL1B"
+  ],
+  "P17": [
+    "ACSL4",
+    "EMC2",
+    "HSPA5",
+    "NCOA4",
+    "NFE2L2",
+    "RPL8",
+    "SAT1",
+    "SLC1A5",
+    "SLC7A11"
+  ],
+  "P18": [
+    "SLC1A5",
+    "SLC2A14",
+    "LURAP1L",
+    "HERPUD1"
+  ],
+  "P19": [
+    "ALOX12B",
+    "BNIP3",
+    "CEBPG",
+    "LURAP1L",
+    "RGS4",
+    "TFAP2C"
+  ],
+  "P20": [
+    "ATP1A1",
+    "DNAJB11",
+    "GANAB",
+    "IL7"
+  ],
+  "P21": [
+    "CKAP2",
+    "IGLL5",
+    "MZB1",
+    "CXCL6",
+    "AADACL2"
+  ],
+  "P22": [
+    "FOXN1",
+    "XBP1",
+    "HCLS1",
+    "IRF4",
+    "RORA"
+  ],
+  "P23": [
+    "PECAM1",
+    "IL18",
+    "EGFR",
+    "CCL5"
+  ],
+  "P24": [
+    "RAC2",
+    "CSF2RB",
+    "IL2RG",
+    "ENTPD1",
+    "IL10RA",
+    "WIPF1"
+  ],
+  "P25": [
+    "CSF3R",
+    "CSF2RB",
+    "BTG2",
+    "CXCR4",
+    "GPSM3",
+    "SSR4"
+  ],
+  "P26": [
+    "SAT1",
+    "SRGN",
+    "FMOD",
+    "G0S2",
+    "PSAP",
+    "IL1B",
+    "LAPTM5",
+    "THY1",
+    "SERPINB9",
+    "IGFBP4"
+  ],
+  "P27": [
+    "PRKCB",
+    "GSDMD",
+    "ARMCX3",
+    "CASP3"
+  ],
+  "P28": [
+    "CD69",
+    "CD93",
+    "CXCL6"
+  ],
+  "P29": [
+    "COL15A1",
+    "CSF2RB",
+    "CYP24A1",
+    "MME",
+    "NEFM"
+  ],
+  "P30": [
+    "COL15A1",
+    "COL4A1",
+    "CXCR4",
+    "MMP7"
+  ],
+  "P31": [
+    "ANXA6",
+    "GLDC",
+    "SLCO2B1",
+    "TAPBPL",
+    "TNFSF13",
+    "GAS6"
+  ],
+  "P32": [
+    "CXCL1",
+    "ELOVL4",
+    "FAM46C",
+    "LGALSL",
+    "SELP",
+    "VCAN"
+  ],
+  "P33": [
+    "ITGAM",
+    "FCGR3B",
+    "FCGR3A",
+    "ITGB2"
+  ],
+  "P34": [
+    "COL4A2",
+    "CYR61",
+    "CXCL6"
+  ],
+  "P35": [
+    "FAM46C",
+    "CFI",
+    "DDIT4L"
+  ],
+  "P36": [
+    "FMOD",
+    "CD34",
+    "TXN",
+    "BBS7",
+    "EGR1",
+    "IGF2"
+  ],
+  "P37": [
+    "RAC2",
+    "INPP5D",
+    "PTPRC",
+    "HGF"
+  ],
+  "P38": [
+    "BTG2",
+    "CXCL12",
+    "FABP4",
+    "CLDN10",
+    "PPBP",
+    "RGS1",
+    "LGALSL",
+    "RIF1"
+  ],
+  "P39": [
+    "BTG2",
+    "DERL3",
+    "FOS",
+    "HSPA13",
+    "YOD1"
+  ],
+  "P40": [
+    "BNIP3",
+    "FAHD1",
+    "UNG",
+    "CBR3",
+    "SLC25A43"
+  ],
+  "P41": [
+    "BNIP3L",
+    "VPS13C",
+    "CTTN",
+    "MAP1LC3B"
+  ],
+  "P42": [
+    "PLEKHA1",
+    "CEACAM1",
+    "TNFAIP6",
+    "TCN2",
+    "GLDC",
+    "GNG7",
+    "LY96",
+    "VCAN",
+    "FCGR1B",
+    "GZMK",
+    "IFI27"
+  ]
+}

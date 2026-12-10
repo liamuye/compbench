@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+data/psoriasis_raw/
+results/
+figures/
+docs/
+app/
+manuscript/
+.DS_Store
+*.npz
+*.h5ad
+*.tar
+*.gz

@@ -1,0 +1,36 @@
+# Python bytecode & packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+
+# macOS clutter
+.DS_Store
+
+# Large raw GEO archives downloaded by experiment scripts
+data/psoriasis_raw/
+
+# Transient CLI demo outputs
+results/demo_run/
+results/demo_final/
+
+# Internal peer-review, de-AI audit, and visual QA workspaces (never publish)
+review_*/
+
+# Journal submission drafts, cover letters, and internal manuscript builders
+manuscript/
+experiments/09*.py
+
+# Large processed GEO binary matrices (>25-60 MB; regenerate via experiments/00_*.py or attach to GitHub Release/Zenodo)
+data/processed/*.npz
+data/processed/*.txt.gz
+
+# High-weight raster submission TIFFs (vector .pdf/.svg and .png previews remain tracked)
+figures/*.tif

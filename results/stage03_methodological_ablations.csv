@@ -1,0 +1,39 @@
+ablation_module,cohort,setting,deconv_method,evaluator,n_panels,base_auc,med_obs_dll,t1_pos,t1_min_q,t2_pos,t2_min_q,notes
+A_unconditional_none,Oral_GSE16134,deconv=none,none,equal_weight_l2,42,0.4895,0.22991,40,0.0018,8,0.014,intercept_only_no_scRNA_baseline
+A_unconditional_none,UC_GSE193677_rnaseq_colon,deconv=none,none,equal_weight_l2,20,0.4931,0.20792,15,0.0057,0,1.0,intercept_only_no_scRNA_baseline
+A_unconditional_none,UC_GSE193677_rnaseq_rectum,deconv=none,none,equal_weight_l2,20,0.4972,0.27635,15,0.004,0,0.998,intercept_only_no_scRNA_baseline
+A_unconditional_none,Psoriasis_GSE121212_rnaseq,deconv=none,none,equal_weight_l2,10,0.4624,0.51176,9,0.0067,0,0.9281,intercept_only_no_scRNA_baseline
+A_unconditional_none,ControlA_Sex_N633,deconv=none,none,equal_weight_l2,3,0.4942,-0.00302,1,0.006,1,0.006,t2_pos_ids=['POS_SEX_5G']
+A_unconditional_none,ControlB_PSO_vs_AD_N55,deconv=none,none,equal_weight_l2,3,0.4563,0.16083,1,0.006,0,0.5709,t1_pos_ids=['POS_IL17_IL13_6G']; t2_pos_ids=[]
+B_orthogonalized_l2,Psoriasis_GSE121212_synthetic_collinear,lam=0.1_joint_vs_orth,marker_proxy,equal_weight_l2,1,0.9993,-0.0,0,,0,,pure_collinear_S=mean(B): joint_l2_dLL=-0.002721; orth_l2_dLL=-0.000000
+B_orthogonalized_l2,Psoriasis_GSE121212_synthetic_collinear,lam=1.0_joint_vs_orth,marker_proxy,equal_weight_l2,1,0.9993,-0.0,0,,0,,pure_collinear_S=mean(B): joint_l2_dLL=-0.001221; orth_l2_dLL=-0.000000
+B_orthogonalized_l2,Psoriasis_GSE121212_synthetic_collinear,lam=10.0_joint_vs_orth,marker_proxy,equal_weight_l2,1,0.9993,0.0,0,,0,,pure_collinear_S=mean(B): joint_l2_dLL=+0.007860; orth_l2_dLL=+0.000000
+B_orthogonalized_l2,Psoriasis_GSE121212_rnaseq,orthogonalize=True;lam=0.1,marker_proxy,equal_weight_l2,10,1.0,-0.02314,0,0.992,0,0.982,fold_internal_OLS_residualized
+B_orthogonalized_l2,Psoriasis_GSE121212_rnaseq,orthogonalize=True;lam=1.0,marker_proxy,equal_weight_l2,10,0.9993,0.00416,0,0.02,0,0.992,fold_internal_OLS_residualized
+B_orthogonalized_l2,Psoriasis_GSE121212_rnaseq,orthogonalize=True;lam=10.0,marker_proxy,equal_weight_l2,10,0.9971,0.01076,4,0.02,0,0.7585,fold_internal_OLS_residualized
+B_orthogonalized_l2,Psoriasis_GSE13355_microarray,orthogonalize=True;lam=0.1,marker_proxy,equal_weight_l2,10,1.0,0.01536,6,0.004,1,0.02,fold_internal_OLS_residualized
+B_orthogonalized_l2,Psoriasis_GSE13355_microarray,orthogonalize=True;lam=1.0,marker_proxy,equal_weight_l2,10,0.9999,0.02809,6,0.004,2,0.02,fold_internal_OLS_residualized
+B_orthogonalized_l2,Psoriasis_GSE13355_microarray,orthogonalize=True;lam=10.0,marker_proxy,equal_weight_l2,10,0.9993,0.03241,7,0.004,2,0.02,fold_internal_OLS_residualized
+B_orthogonalized_l2,UC_GSE193677_rnaseq_colon,orthogonalize=True;lam=0.1,marker_proxy,equal_weight_l2,20,0.854,0.05703,14,0.0067,0,0.9321,fold_internal_OLS_residualized
+B_orthogonalized_l2,UC_GSE193677_rnaseq_colon,orthogonalize=True;lam=1.0,marker_proxy,equal_weight_l2,20,0.8523,0.05519,14,0.0067,0,0.9321,fold_internal_OLS_residualized
+B_orthogonalized_l2,UC_GSE193677_rnaseq_colon,orthogonalize=True;lam=10.0,marker_proxy,equal_weight_l2,20,0.8334,0.04332,14,0.008,0,0.9601,fold_internal_OLS_residualized
+C_marker_decontamination,UC_GSE193677_rnaseq_colon,colon_ribo_free_136_markers,marker_proxy,equal_weight_l2,20,0.8486,0.05956,14,0.008,0,0.9441,removed_14_RPS_RPL_FAU_UBA52_from_other_immune
+C_marker_decontamination,UC_GSE193677_rnaseq_rectum,colon_ribo_free_136_markers,marker_proxy,equal_weight_l2,20,0.8853,0.07223,11,0.0114,0,0.998,removed_14_RPS_RPL_FAU_UBA52_from_other_immune
+C_marker_decontamination,Psoriasis_GSE121212_rnaseq,skin_activation_free_143_markers,marker_proxy,equal_weight_l2,10,0.9998,0.03701,0,0.0684,0,0.98,removed_CXCL8_IL1B_SELE_CD69_IL32_CCL3L1_CD83
+C_marker_decontamination,ControlB_PSO_vs_AD_N55,skin_activation_free_143_markers,marker_proxy,equal_weight_l2,3,0.87,0.12513,1,0.018,0,0.7485,removed_CXCL8_IL1B_SELE_CD69_IL32_CCL3L1_CD83
+D_deconv_symbg_cross_engine,UC_GSE193677_rnaseq_colon,nnlsxequal_weight_l2_symbg,nnls,equal_weight_l2,20,0.7966,0.0488,8,0.02,0,1.0,exclude_sig_genes_from_bg=True
+D_deconv_symbg_cross_engine,UC_GSE193677_rnaseq_colon,nnlsxmultivariate_l2_symbg,nnls,multivariate_l2,20,0.7966,0.08677,8,0.0399,0,0.5988,exclude_sig_genes_from_bg=True
+D_deconv_symbg_cross_engine,UC_GSE193677_rnaseq_colon,nu_svrxequal_weight_l2_symbg,nu_svr,equal_weight_l2,20,0.7895,0.06944,11,0.008,0,0.996,exclude_sig_genes_from_bg=True
+D_deconv_symbg_cross_engine,UC_GSE193677_rnaseq_colon,nu_svrxmultivariate_l2_symbg,nu_svr,multivariate_l2,20,0.7895,0.10626,10,0.0333,0,0.7585,exclude_sig_genes_from_bg=True
+D_deconv_symbg_cross_engine,UC_GSE193677_rnaseq_rectum,nnlsxequal_weight_l2_symbg,nnls,equal_weight_l2,20,0.8495,0.06702,9,0.024,0,1.0,exclude_sig_genes_from_bg=True
+D_deconv_symbg_cross_engine,UC_GSE193677_rnaseq_rectum,nnlsxmultivariate_l2_symbg,nnls,multivariate_l2,20,0.8495,0.11153,6,0.02,0,0.503,exclude_sig_genes_from_bg=True
+D_deconv_symbg_cross_engine,UC_GSE193677_rnaseq_rectum,nu_svrxequal_weight_l2_symbg,nu_svr,equal_weight_l2,20,0.8497,0.09152,12,0.015,0,1.0,exclude_sig_genes_from_bg=True
+D_deconv_symbg_cross_engine,UC_GSE193677_rnaseq_rectum,nu_svrxmultivariate_l2_symbg,nu_svr,multivariate_l2,20,0.8497,0.11402,8,0.024,0,0.5429,exclude_sig_genes_from_bg=True
+D_deconv_symbg_cross_engine,Psoriasis_GSE121212_rnaseq,nnlsxequal_weight_l2_symbg,nnls,equal_weight_l2,10,0.9836,0.1672,9,0.01,0,0.1996,exclude_sig_genes_from_bg=True
+D_deconv_symbg_cross_engine,Psoriasis_GSE121212_rnaseq,nnlsxmultivariate_l2_symbg,nnls,multivariate_l2,10,0.9836,0.20176,6,0.01,0,0.6786,exclude_sig_genes_from_bg=True
+D_deconv_symbg_cross_engine,Psoriasis_GSE121212_rnaseq,nu_svrxequal_weight_l2_symbg,nu_svr,equal_weight_l2,10,0.9692,0.13732,6,0.01,0,0.4591,exclude_sig_genes_from_bg=True
+D_deconv_symbg_cross_engine,Psoriasis_GSE121212_rnaseq,nu_svrxmultivariate_l2_symbg,nu_svr,multivariate_l2,10,0.9692,0.17315,2,0.02,0,0.9661,exclude_sig_genes_from_bg=True
+E_symmetric_in_cohort_alt,Sim_in_cohort_alt_top6_selected,null_design=unmatched,external,equal_weight_l2,100,0.925,0.0259,56,0.14,14,0.5753,mean_true_genes_in_top6=0.31/6; raw_p05=56.0%; matched_5.3pct_FPR_power=14.0%; z_ROC_AUC=0.575; mean_null_med=0.0006
+E_symmetric_in_cohort_alt,Sim_in_cohort_alt_top6_selected,null_design=fixed,external,equal_weight_l2,100,0.925,0.0259,21,0.2,20,0.5896,mean_true_genes_in_top6=0.31/6; raw_p05=21.0%; matched_5.3pct_FPR_power=20.0%; z_ROC_AUC=0.590; mean_null_med=0.0176
+E_symmetric_in_cohort_alt,Sim_in_cohort_alt_top6_selected,null_design=fold_adaptive,external,equal_weight_l2,100,0.925,0.0259,38,0.18,18,0.5875,mean_true_genes_in_top6=0.31/6; raw_p05=38.0%; matched_5.3pct_FPR_power=18.0%; z_ROC_AUC=0.587; mean_null_med=0.0101
+E_symmetric_in_cohort_alt,Sim_in_cohort_alt_top6_selected,null_design=per_fold_redraw,external,equal_weight_l2,100,0.925,0.0259,58,0.21,21,0.5951,mean_true_genes_in_top6=0.31/6; raw_p05=58.0%; matched_5.3pct_FPR_power=21.0%; z_ROC_AUC=0.595; mean_null_med=0.0183

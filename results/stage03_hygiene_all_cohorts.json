@@ -1,0 +1,213 @@
+{
+  "Oral_GSE16134_full_N307": {
+    "within_cohort_duplicates": {
+      "mode": "within_cohort",
+      "n_samples_1": 307,
+      "n_samples_2": 307,
+      "n_genes_compared": 5000,
+      "r_thresh": 0.999,
+      "max_pairwise_r": 0.9963271632646379,
+      "n_flagged_pairs": 0,
+      "flagged_fraction": 0.0,
+      "status": "PASS"
+    },
+    "within_cohort_duplicate_pairs": [],
+    "patient_clustering": {
+      "n_samples": 307,
+      "n_patients": 119,
+      "n_multi_biopsy_patients": 119,
+      "n_paired_case_control_patients": 68,
+      "max_biopsies_per_patient": 4,
+      "requires_patient_clustered_cv": true,
+      "status": "CAUTION"
+    },
+    "batch_confounding": {
+      "n_batches": 5,
+      "test": "chi2_contingency",
+      "p_value": 0.029129370547365592,
+      "cramers_v": 0.1874026191359696,
+      "n_single_class_batches": 1,
+      "single_class_batches": [
+        {
+          "batch": "2008",
+          "n_cases": 33,
+          "n_controls": 0,
+          "class_only": "case_only"
+        }
+      ],
+      "contingency_table": {
+        "0": {
+          "2004": 2,
+          "2005": 22,
+          "2006": 24,
+          "2007": 20,
+          "2008": 0
+        },
+        "1": {
+          "2004": 4,
+          "2005": 67,
+          "2006": 73,
+          "2007": 62,
+          "2008": 33
+        }
+      },
+      "status": "FAIL"
+    },
+    "overall_status": "FAIL"
+  },
+  "Oral_GSE16134_non2008_N274": {
+    "within_cohort_duplicates": {
+      "mode": "within_cohort",
+      "n_samples_1": 274,
+      "n_samples_2": 274,
+      "n_genes_compared": 5000,
+      "r_thresh": 0.999,
+      "max_pairwise_r": 0.9961590512990923,
+      "n_flagged_pairs": 0,
+      "flagged_fraction": 0.0,
+      "status": "PASS"
+    },
+    "within_cohort_duplicate_pairs": [],
+    "patient_clustering": {
+      "n_samples": 274,
+      "n_patients": 103,
+      "n_multi_biopsy_patients": 103,
+      "n_paired_case_control_patients": 68,
+      "max_biopsies_per_patient": 4,
+      "requires_patient_clustered_cv": true,
+      "status": "CAUTION"
+    },
+    "batch_confounding": {
+      "n_batches": 4,
+      "test": "chi2_contingency",
+      "p_value": 0.9705436473807262,
+      "cramers_v": 0.02971763490375547,
+      "n_single_class_batches": 0,
+      "single_class_batches": [],
+      "contingency_table": {
+        "0": {
+          "2004": 2,
+          "2005": 22,
+          "2006": 24,
+          "2007": 20
+        },
+        "1": {
+          "2004": 4,
+          "2005": 67,
+          "2006": 73,
+          "2007": 62
+        }
+      },
+      "status": "PASS"
+    },
+    "overall_status": "CAUTION"
+  },
+  "UC_GSE87466_microarray": {
+    "within_cohort_duplicates": {
+      "mode": "within_cohort",
+      "n_samples_1": 108,
+      "n_samples_2": 108,
+      "n_genes_compared": 5000,
+      "r_thresh": 0.999,
+      "max_pairwise_r": 0.9602896340489603,
+      "n_flagged_pairs": 0,
+      "flagged_fraction": 0.0,
+      "status": "PASS"
+    },
+    "within_cohort_duplicate_pairs": [],
+    "patient_clustering": {
+      "n_samples": 108,
+      "n_patients": 108,
+      "n_multi_biopsy_patients": 0,
+      "n_paired_case_control_patients": 0,
+      "max_biopsies_per_patient": 1,
+      "requires_patient_clustered_cv": false,
+      "status": "PASS"
+    },
+    "overall_status": "PASS"
+  },
+  "UC_GSE193677_rnaseq_colon_vs_GSE87466": {
+    "within_cohort_duplicates": {
+      "mode": "within_cohort",
+      "n_samples_1": 633,
+      "n_samples_2": 633,
+      "n_genes_compared": 5000,
+      "r_thresh": 0.999,
+      "max_pairwise_r": 0.9885769721571526,
+      "n_flagged_pairs": 0,
+      "flagged_fraction": 0.0,
+      "status": "PASS"
+    },
+    "within_cohort_duplicate_pairs": [],
+    "patient_clustering": {
+      "n_samples": 633,
+      "n_patients": 467,
+      "n_multi_biopsy_patients": 160,
+      "n_paired_case_control_patients": 0,
+      "max_biopsies_per_patient": 3,
+      "requires_patient_clustered_cv": true,
+      "status": "CAUTION"
+    },
+    "cross_cohort_duplicates": {
+      "mode": "cross_cohort",
+      "n_samples_1": 633,
+      "n_samples_2": 108,
+      "n_genes_compared": 5000,
+      "r_thresh": 0.999,
+      "max_pairwise_r": 0.7833014877044823,
+      "n_flagged_pairs": 0,
+      "flagged_fraction": 0.0,
+      "status": "PASS"
+    },
+    "cross_cohort_duplicate_pairs": [],
+    "overall_status": "CAUTION"
+  },
+  "UC_GSE193677_rnaseq_rectum": {
+    "within_cohort_duplicates": {
+      "mode": "within_cohort",
+      "n_samples_1": 369,
+      "n_samples_2": 369,
+      "n_genes_compared": 5000,
+      "r_thresh": 0.999,
+      "max_pairwise_r": 0.9721779888914264,
+      "n_flagged_pairs": 0,
+      "flagged_fraction": 0.0,
+      "status": "PASS"
+    },
+    "within_cohort_duplicate_pairs": [],
+    "patient_clustering": {
+      "n_samples": 369,
+      "n_patients": 369,
+      "n_multi_biopsy_patients": 0,
+      "n_paired_case_control_patients": 0,
+      "max_biopsies_per_patient": 1,
+      "requires_patient_clustered_cv": false,
+      "status": "PASS"
+    },
+    "overall_status": "PASS"
+  },
+  "Skin_GSE121212_rnaseq": {
+    "within_cohort_duplicates": {
+      "mode": "within_cohort",
+      "n_samples_1": 66,
+      "n_samples_2": 66,
+      "n_genes_compared": 5000,
+      "r_thresh": 0.999,
+      "max_pairwise_r": 0.9705800860395477,
+      "n_flagged_pairs": 0,
+      "flagged_fraction": 0.0,
+      "status": "PASS"
+    },
+    "within_cohort_duplicate_pairs": [],
+    "patient_clustering": {
+      "n_samples": 66,
+      "n_patients": 66,
+      "n_multi_biopsy_patients": 0,
+      "n_paired_case_control_patients": 0,
+      "max_biopsies_per_patient": 1,
+      "requires_patient_clustered_cv": false,
+      "status": "PASS"
+    },
+    "overall_status": "PASS"
+  }
+}

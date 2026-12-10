@@ -1,0 +1,1138 @@
+[
+  {
+    "panel_id": "UC01",
+    "pmid": "38303405",
+    "pmcid": "PMC10835022",
+    "year": 2024,
+    "journal": "Skin Res Technol",
+    "family": "Comorbidity / Other",
+    "pathway_label": "Psoriasis-UC shared",
+    "gse87466_role": "Discovery",
+    "genes": [
+      "S100A9",
+      "PI3",
+      "KYNU",
+      "WNT5A",
+      "SERPINB3",
+      "CHI3L2",
+      "ARNTL2",
+      "SLAMF7"
+    ],
+    "mapped": [
+      {
+        "gene": "S100A9",
+        "symbol": "S100A9",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "PI3",
+        "symbol": "PI3",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "KYNU",
+        "symbol": "KYNU",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "WNT5A",
+        "symbol": "WNT5A",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "SERPINB3",
+        "symbol": "SERPINB3",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "CHI3L2",
+        "symbol": "CHI3L2",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "ARNTL2",
+        "symbol": "BMAL2",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "SLAMF7",
+        "symbol": "SLAMF7",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      }
+    ]
+  },
+  {
+    "panel_id": "UC02",
+    "pmid": "39548254",
+    "pmcid": "PMC11568168",
+    "year": 2024,
+    "journal": "Sci Rep",
+    "family": "Senescence and stress",
+    "pathway_label": "Cellular senescence",
+    "gse87466_role": "Discovery",
+    "genes": [
+      "TWIST1",
+      "IGFBP5",
+      "MME",
+      "IFNG",
+      "ME1",
+      "FOS"
+    ],
+    "mapped": [
+      {
+        "gene": "TWIST1",
+        "symbol": "TWIST1",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "IGFBP5",
+        "symbol": "IGFBP5",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "MME",
+        "symbol": "MME",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "IFNG",
+        "symbol": "IFNG",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "ME1",
+        "symbol": "ME1",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "FOS",
+        "symbol": "FOS",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      }
+    ]
+  },
+  {
+    "panel_id": "UC03",
+    "pmid": "39414957",
+    "pmcid": "PMC11484944",
+    "year": 2024,
+    "journal": "Sci Rep",
+    "family": "Immune and inflammatory",
+    "pathway_label": "Integrative immune",
+    "gse87466_role": "Discovery",
+    "genes": [
+      "B4GALNT2",
+      "PDZK1IP1",
+      "FAM195A",
+      "REG4",
+      "MTMR11",
+      "FLJ35024",
+      "CD55",
+      "CD44"
+    ],
+    "mapped": [
+      {
+        "gene": "B4GALNT2",
+        "symbol": "B4GALNT2",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "PDZK1IP1",
+        "symbol": "PDZK1IP1",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "FAM195A",
+        "symbol": "MCRIP2",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "REG4",
+        "symbol": "REG4",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "MTMR11",
+        "symbol": "MTMR11",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "FLJ35024",
+        "symbol": "FLJ35024",
+        "direction_published": 0,
+        "in_gse87466": false,
+        "in_gse193677": false
+      },
+      {
+        "gene": "CD55",
+        "symbol": "CD55",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "CD44",
+        "symbol": "CD44",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      }
+    ]
+  },
+  {
+    "panel_id": "UC04",
+    "pmid": "36419192",
+    "pmcid": "PMC9685902",
+    "year": 2022,
+    "journal": "Hereditas",
+    "family": "Immune and inflammatory",
+    "pathway_label": "WGCNA immune/ceRNA",
+    "gse87466_role": "Discovery",
+    "genes": [
+      "SLC6A14",
+      "TIMP1",
+      "IRAK3",
+      "HMGCS2",
+      "APOBEC3B"
+    ],
+    "mapped": [
+      {
+        "gene": "SLC6A14",
+        "symbol": "SLC6A14",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": false
+      },
+      {
+        "gene": "TIMP1",
+        "symbol": "TIMP1",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "IRAK3",
+        "symbol": "IRAK3",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "HMGCS2",
+        "symbol": "HMGCS2",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "APOBEC3B",
+        "symbol": "APOBEC3B",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      }
+    ]
+  },
+  {
+    "panel_id": "UC05",
+    "pmid": "37090740",
+    "pmcid": "PMC10113635",
+    "year": 2023,
+    "journal": "Front Immunol",
+    "family": "Programmed cell death",
+    "pathway_label": "Cuproptosis",
+    "gse87466_role": "Discovery",
+    "genes": [
+      "ABCB1",
+      "AQP1",
+      "BACE1",
+      "CA3",
+      "COX5A",
+      "DAPK2",
+      "LDHD"
+    ],
+    "mapped": [
+      {
+        "gene": "ABCB1",
+        "symbol": "ABCB1",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "AQP1",
+        "symbol": "AQP1",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "BACE1",
+        "symbol": "BACE1",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "CA3",
+        "symbol": "CA3",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "COX5A",
+        "symbol": "COX5A",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "DAPK2",
+        "symbol": "DAPK2",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "LDHD",
+        "symbol": "LDHD",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      }
+    ]
+  },
+  {
+    "panel_id": "UC06",
+    "pmid": "38800594",
+    "pmcid": "PMC11122227",
+    "year": 2024,
+    "journal": "J Inflamm Res",
+    "family": "Programmed cell death",
+    "pathway_label": "PANoptosis and autophagy",
+    "gse87466_role": "Validation",
+    "genes": [
+      "TIMP1",
+      "TIMP2",
+      "TIMP3",
+      "IL6",
+      "CCL2"
+    ],
+    "mapped": [
+      {
+        "gene": "TIMP1",
+        "symbol": "TIMP1",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "TIMP2",
+        "symbol": "TIMP2",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "TIMP3",
+        "symbol": "TIMP3",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "IL6",
+        "symbol": "IL6",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "CCL2",
+        "symbol": "CCL2",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      }
+    ]
+  },
+  {
+    "panel_id": "UC07",
+    "pmid": "36923072",
+    "pmcid": "PMC10009563",
+    "year": 2023,
+    "journal": "Ann Transl Med",
+    "family": "Programmed cell death",
+    "pathway_label": "Ferroptosis",
+    "gse87466_role": "Discovery",
+    "genes": [
+      "LCN2",
+      "MUC1",
+      "PARP8",
+      "PLIN2",
+      "TIMP1"
+    ],
+    "mapped": [
+      {
+        "gene": "LCN2",
+        "symbol": "LCN2",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "MUC1",
+        "symbol": "MUC1",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "PARP8",
+        "symbol": "PARP8",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "PLIN2",
+        "symbol": "PLIN2",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "TIMP1",
+        "symbol": "TIMP1",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      }
+    ]
+  },
+  {
+    "panel_id": "UC08",
+    "pmid": "40361222",
+    "pmcid": "PMC12076822",
+    "year": 2025,
+    "journal": "BMC Pharmacol Toxicol",
+    "family": "Metabolic",
+    "pathway_label": "Lactylation",
+    "gse87466_role": "Discovery",
+    "genes": [
+      "S100A11",
+      "IFI16",
+      "HSDL2"
+    ],
+    "mapped": [
+      {
+        "gene": "S100A11",
+        "symbol": "S100A11",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "IFI16",
+        "symbol": "IFI16",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "HSDL2",
+        "symbol": "HSDL2",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      }
+    ]
+  },
+  {
+    "panel_id": "UC09",
+    "pmid": "37383675",
+    "pmcid": "PMC10296601",
+    "year": 2023,
+    "journal": "Pharmacogenomics Pers Med",
+    "family": "Immune and inflammatory",
+    "pathway_label": "Immune infiltration",
+    "gse87466_role": "Discovery",
+    "genes": [
+      "AQP8",
+      "HMGCS2",
+      "VNN1"
+    ],
+    "mapped": [
+      {
+        "gene": "AQP8",
+        "symbol": "AQP8",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "HMGCS2",
+        "symbol": "HMGCS2",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "VNN1",
+        "symbol": "VNN1",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      }
+    ]
+  },
+  {
+    "panel_id": "UC10",
+    "pmid": "38951638",
+    "pmcid": "PMC11217275",
+    "year": 2024,
+    "journal": "Sci Rep",
+    "family": "Immune and inflammatory",
+    "pathway_label": "Multi-cohort ML (13-gene)",
+    "gse87466_role": "Discovery",
+    "genes": [
+      "SYK",
+      "CALR",
+      "GATA5",
+      "FLRT2",
+      "IRAK3",
+      "DUSP26",
+      "SPINK5",
+      "PTPN6",
+      "LCN2",
+      "ASS1",
+      "BAK1",
+      "VCP",
+      "ACTN3"
+    ],
+    "mapped": [
+      {
+        "gene": "SYK",
+        "symbol": "SYK",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "CALR",
+        "symbol": "CALR",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "GATA5",
+        "symbol": "GATA5",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "FLRT2",
+        "symbol": "FLRT2",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "IRAK3",
+        "symbol": "IRAK3",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "DUSP26",
+        "symbol": "DUSP26",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "SPINK5",
+        "symbol": "SPINK5",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "PTPN6",
+        "symbol": "PTPN6",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "LCN2",
+        "symbol": "LCN2",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "ASS1",
+        "symbol": "ASS1",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "BAK1",
+        "symbol": "BAK1",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "VCP",
+        "symbol": "VCP",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "ACTN3",
+        "symbol": "ACTN3",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      }
+    ]
+  },
+  {
+    "panel_id": "UC11",
+    "pmid": "38312708",
+    "pmcid": "PMC10835364",
+    "year": 2024,
+    "journal": "Heliyon",
+    "family": "Programmed cell death",
+    "pathway_label": "Cuproptosis",
+    "gse87466_role": "Discovery",
+    "genes": [
+      "AHCYL2",
+      "GLTP",
+      "SRI",
+      "STRADB"
+    ],
+    "mapped": [
+      {
+        "gene": "AHCYL2",
+        "symbol": "AHCYL2",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "GLTP",
+        "symbol": "GLTP",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "SRI",
+        "symbol": "SRI",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "STRADB",
+        "symbol": "STRADB",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      }
+    ]
+  },
+  {
+    "panel_id": "UC12",
+    "pmid": "38633005",
+    "pmcid": "PMC11023725",
+    "year": 2023,
+    "journal": "Mediators Inflamm",
+    "family": "Immune and inflammatory",
+    "pathway_label": "Macrophage-related",
+    "gse87466_role": "Discovery",
+    "genes": [
+      "ENPP1",
+      "SLC6A14",
+      "HMGCS2"
+    ],
+    "mapped": [
+      {
+        "gene": "ENPP1",
+        "symbol": "ENPP1",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "SLC6A14",
+        "symbol": "SLC6A14",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": false
+      },
+      {
+        "gene": "HMGCS2",
+        "symbol": "HMGCS2",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      }
+    ]
+  },
+  {
+    "panel_id": "UC13",
+    "pmid": "39915583",
+    "pmcid": "PMC11802798",
+    "year": 2025,
+    "journal": "Sci Rep",
+    "family": "Comorbidity / Other",
+    "pathway_label": "Liquid-liquid phase separation",
+    "gse87466_role": "Discovery",
+    "genes": [
+      "HSPB3",
+      "SLC16A1",
+      "TRIM22",
+      "SRI",
+      "PLEKHG6",
+      "GBP1",
+      "PADI2"
+    ],
+    "mapped": [
+      {
+        "gene": "HSPB3",
+        "symbol": "HSPB3",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "SLC16A1",
+        "symbol": "SLC16A1",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "TRIM22",
+        "symbol": "TRIM22",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "SRI",
+        "symbol": "SRI",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "PLEKHG6",
+        "symbol": "PLEKHG6",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "GBP1",
+        "symbol": "GBP1",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "PADI2",
+        "symbol": "PADI2",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      }
+    ]
+  },
+  {
+    "panel_id": "UC14",
+    "pmid": "35959356",
+    "pmcid": "PMC9359832",
+    "year": 2022,
+    "journal": "Comput Math Methods Med",
+    "family": "Immune and inflammatory",
+    "pathway_label": "Immune/ML",
+    "gse87466_role": "Discovery",
+    "genes": [
+      "ABCG2",
+      "HSPB3",
+      "SLC6A14",
+      "VNN1"
+    ],
+    "mapped": [
+      {
+        "gene": "ABCG2",
+        "symbol": "ABCG2",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "HSPB3",
+        "symbol": "HSPB3",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "SLC6A14",
+        "symbol": "SLC6A14",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": false
+      },
+      {
+        "gene": "VNN1",
+        "symbol": "VNN1",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      }
+    ]
+  },
+  {
+    "panel_id": "UC15",
+    "pmid": "39148969",
+    "pmcid": "PMC11324823",
+    "year": 2024,
+    "journal": "Heliyon",
+    "family": "Programmed cell death",
+    "pathway_label": "Disulfidptosis",
+    "gse87466_role": "Discovery",
+    "genes": [
+      "PDLIM1",
+      "SLC7A11",
+      "MYH10",
+      "NUBPL",
+      "OXSM"
+    ],
+    "mapped": [
+      {
+        "gene": "PDLIM1",
+        "symbol": "PDLIM1",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "SLC7A11",
+        "symbol": "SLC7A11",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "MYH10",
+        "symbol": "MYH10",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "NUBPL",
+        "symbol": "NUBPL",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "OXSM",
+        "symbol": "OXSM",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      }
+    ]
+  },
+  {
+    "panel_id": "UC16",
+    "pmid": "41700295",
+    "pmcid": "PMC12906901",
+    "year": 2026,
+    "journal": "Front Genet",
+    "family": "Mitochondrial",
+    "pathway_label": "Mitophagy",
+    "gse87466_role": "Discovery",
+    "genes": [
+      "CD55",
+      "CPT1A",
+      "SLC16A1"
+    ],
+    "mapped": [
+      {
+        "gene": "CD55",
+        "symbol": "CD55",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "CPT1A",
+        "symbol": "CPT1A",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "SLC16A1",
+        "symbol": "SLC16A1",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      }
+    ]
+  },
+  {
+    "panel_id": "UC17",
+    "pmid": "41890712",
+    "pmcid": "PMC13013276",
+    "year": 2026,
+    "journal": "Front Immunol",
+    "family": "Metabolic",
+    "pathway_label": "Lactylation",
+    "gse87466_role": "Discovery",
+    "genes": [
+      "HIF1A",
+      "SLC25A12",
+      "SLC16A3",
+      "PFKFB2"
+    ],
+    "mapped": [
+      {
+        "gene": "HIF1A",
+        "symbol": "HIF1A",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "SLC25A12",
+        "symbol": "SLC25A12",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "SLC16A3",
+        "symbol": "SLC16A3",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "PFKFB2",
+        "symbol": "PFKFB2",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      }
+    ]
+  },
+  {
+    "panel_id": "UC18",
+    "pmid": "40443529",
+    "pmcid": "PMC12119298",
+    "year": 2025,
+    "journal": "Front Mol Biosci",
+    "family": "Comorbidity / Other",
+    "pathway_label": "Asthma-UC shared",
+    "gse87466_role": "Discovery",
+    "genes": [
+      "NOS2",
+      "TCN1",
+      "CHI3L1",
+      "TIMP1"
+    ],
+    "mapped": [
+      {
+        "gene": "NOS2",
+        "symbol": "NOS2",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "TCN1",
+        "symbol": "TCN1",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "CHI3L1",
+        "symbol": "CHI3L1",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "TIMP1",
+        "symbol": "TIMP1",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      }
+    ]
+  },
+  {
+    "panel_id": "UC19",
+    "pmid": "41789070",
+    "pmcid": "PMC12956638",
+    "year": 2026,
+    "journal": "Front Immunol",
+    "family": "Programmed cell death",
+    "pathway_label": "PANoptosis",
+    "gse87466_role": "Discovery",
+    "genes": [
+      "ECSCR",
+      "IRF1",
+      "MMP1",
+      "PPARG",
+      "S100A8",
+      "S100A9"
+    ],
+    "mapped": [
+      {
+        "gene": "ECSCR",
+        "symbol": "ECSCR",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "IRF1",
+        "symbol": "IRF1",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "MMP1",
+        "symbol": "MMP1",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "PPARG",
+        "symbol": "PPARG",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "S100A8",
+        "symbol": "S100A8",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "S100A9",
+        "symbol": "S100A9",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      }
+    ]
+  },
+  {
+    "panel_id": "UC20",
+    "pmid": "41422315",
+    "pmcid": "PMC12722207",
+    "year": 2025,
+    "journal": "Sci Rep",
+    "family": "Programmed cell death",
+    "pathway_label": "Autophagy",
+    "gse87466_role": "Discovery",
+    "genes": [
+      "PEA15",
+      "SERPINA1",
+      "CASP4",
+      "CASP1"
+    ],
+    "mapped": [
+      {
+        "gene": "PEA15",
+        "symbol": "PEA15",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "SERPINA1",
+        "symbol": "SERPINA1",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "CASP4",
+        "symbol": "CASP4",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      },
+      {
+        "gene": "CASP1",
+        "symbol": "CASP1",
+        "direction_published": 0,
+        "in_gse87466": true,
+        "in_gse193677": true
+      }
+    ]
+  }
+]

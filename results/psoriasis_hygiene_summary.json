@@ -1,0 +1,36 @@
+{
+  "within_cohort_duplicates": {
+    "mode": "within_cohort",
+    "n_samples_1": 122,
+    "n_samples_2": 122,
+    "n_genes_compared": 5000,
+    "r_thresh": 0.999,
+    "max_pairwise_r": 0.8463417788138012,
+    "n_flagged_pairs": 0,
+    "flagged_fraction": 0.0,
+    "status": "PASS"
+  },
+  "within_cohort_duplicate_pairs": [],
+  "patient_clustering": {
+    "n_samples": 122,
+    "n_patients": 122,
+    "n_multi_biopsy_patients": 0,
+    "n_paired_case_control_patients": 0,
+    "max_biopsies_per_patient": 1,
+    "requires_patient_clustered_cv": false,
+    "status": "PASS"
+  },
+  "cross_cohort_duplicates": {
+    "mode": "cross_cohort",
+    "n_samples_1": 122,
+    "n_samples_2": 66,
+    "n_genes_compared": 5000,
+    "r_thresh": 0.999,
+    "max_pairwise_r": 0.5024338111512222,
+    "n_flagged_pairs": 0,
+    "flagged_fraction": 0.0,
+    "status": "PASS"
+  },
+  "cross_cohort_duplicate_pairs": [],
+  "overall_status": "PASS"
+}

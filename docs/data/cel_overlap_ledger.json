@@ -1,0 +1,2458 @@
+[
+  {
+    "gse16134_gsm": "GSM404005",
+    "gse10334_identical_gsm": "GSM261086",
+    "patient_id": "1",
+    "label": "Diseased",
+    "scan_year": "2004",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404006",
+    "gse10334_identical_gsm": "GSM261087",
+    "patient_id": "1",
+    "label": "Diseased",
+    "scan_year": "2004",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404007",
+    "gse10334_identical_gsm": "GSM261088",
+    "patient_id": "1",
+    "label": "Unaffected",
+    "scan_year": "2004",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404008",
+    "gse10334_identical_gsm": "GSM261114",
+    "patient_id": "2",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404009",
+    "gse10334_identical_gsm": "GSM261115",
+    "patient_id": "2",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404010",
+    "gse10334_identical_gsm": "GSM261116",
+    "patient_id": "2",
+    "label": "Unaffected",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404011",
+    "gse10334_identical_gsm": "GSM261144",
+    "patient_id": "3",
+    "label": "Diseased",
+    "scan_year": "2004",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404012",
+    "gse10334_identical_gsm": "GSM261145",
+    "patient_id": "3",
+    "label": "Diseased",
+    "scan_year": "2004",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404013",
+    "gse10334_identical_gsm": "GSM261146",
+    "patient_id": "3",
+    "label": "Unaffected",
+    "scan_year": "2004",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404014",
+    "gse10334_identical_gsm": "GSM261175",
+    "patient_id": "4",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404015",
+    "gse10334_identical_gsm": "GSM261176",
+    "patient_id": "4",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404016",
+    "gse10334_identical_gsm": "GSM261177",
+    "patient_id": "4",
+    "label": "Unaffected",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404017",
+    "gse10334_identical_gsm": "GSM261206",
+    "patient_id": "5",
+    "label": "Unaffected",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404018",
+    "gse10334_identical_gsm": "GSM261207",
+    "patient_id": "5",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404019",
+    "gse10334_identical_gsm": "GSM261208",
+    "patient_id": "5",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404020",
+    "gse10334_identical_gsm": "GSM261258",
+    "patient_id": "7",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404021",
+    "gse10334_identical_gsm": "GSM261259",
+    "patient_id": "7",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404022",
+    "gse10334_identical_gsm": "GSM261260",
+    "patient_id": "7",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404023",
+    "gse10334_identical_gsm": "GSM261284",
+    "patient_id": "8",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404024",
+    "gse10334_identical_gsm": "GSM261285",
+    "patient_id": "8",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404025",
+    "gse10334_identical_gsm": "GSM261286",
+    "patient_id": "8",
+    "label": "Unaffected",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404026",
+    "gse10334_identical_gsm": "GSM261312",
+    "patient_id": "9",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404027",
+    "gse10334_identical_gsm": "GSM261313",
+    "patient_id": "9",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404028",
+    "gse10334_identical_gsm": "GSM261314",
+    "patient_id": "9",
+    "label": "Unaffected",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404029",
+    "gse10334_identical_gsm": "GSM261089",
+    "patient_id": "10",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404030",
+    "gse10334_identical_gsm": "GSM261090",
+    "patient_id": "10",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404031",
+    "gse10334_identical_gsm": "GSM261091",
+    "patient_id": "10",
+    "label": "Unaffected",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404032",
+    "gse10334_identical_gsm": "GSM261092",
+    "patient_id": "11",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404033",
+    "gse10334_identical_gsm": "GSM261093",
+    "patient_id": "11",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404034",
+    "gse10334_identical_gsm": "GSM261094",
+    "patient_id": "12",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404035",
+    "gse10334_identical_gsm": "GSM261095",
+    "patient_id": "12",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404036",
+    "gse10334_identical_gsm": "GSM261096",
+    "patient_id": "12",
+    "label": "Unaffected",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404037",
+    "gse10334_identical_gsm": "GSM261097",
+    "patient_id": "13",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404038",
+    "gse10334_identical_gsm": "GSM261098",
+    "patient_id": "13",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404039",
+    "gse10334_identical_gsm": "GSM261099",
+    "patient_id": "13",
+    "label": "Unaffected",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404040",
+    "gse10334_identical_gsm": "GSM261100",
+    "patient_id": "14",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404041",
+    "gse10334_identical_gsm": "GSM261101",
+    "patient_id": "14",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404042",
+    "gse10334_identical_gsm": "GSM261102",
+    "patient_id": "14",
+    "label": "Unaffected",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404043",
+    "gse10334_identical_gsm": "GSM261103",
+    "patient_id": "15",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404044",
+    "gse10334_identical_gsm": "GSM261104",
+    "patient_id": "15",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404045",
+    "gse10334_identical_gsm": "GSM261105",
+    "patient_id": "16",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404046",
+    "gse10334_identical_gsm": "GSM261106",
+    "patient_id": "16",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404047",
+    "gse10334_identical_gsm": "GSM261107",
+    "patient_id": "17",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404048",
+    "gse10334_identical_gsm": "GSM261108",
+    "patient_id": "17",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404049",
+    "gse10334_identical_gsm": "GSM261109",
+    "patient_id": "17",
+    "label": "Unaffected",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404050",
+    "gse10334_identical_gsm": "GSM261110",
+    "patient_id": "18",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404051",
+    "gse10334_identical_gsm": "GSM261111",
+    "patient_id": "18",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404052",
+    "gse10334_identical_gsm": "GSM261112",
+    "patient_id": "18",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404053",
+    "gse10334_identical_gsm": "GSM261113",
+    "patient_id": "18",
+    "label": "Unaffected",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404054",
+    "gse10334_identical_gsm": "GSM261117",
+    "patient_id": "20",
+    "label": "Unaffected",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404055",
+    "gse10334_identical_gsm": "GSM261118",
+    "patient_id": "20",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404056",
+    "gse10334_identical_gsm": "GSM261119",
+    "patient_id": "20",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404057",
+    "gse10334_identical_gsm": "GSM261120",
+    "patient_id": "21",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404058",
+    "gse10334_identical_gsm": "GSM261121",
+    "patient_id": "21",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404059",
+    "gse10334_identical_gsm": "GSM261122",
+    "patient_id": "21",
+    "label": "Unaffected",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404060",
+    "gse10334_identical_gsm": "GSM261123",
+    "patient_id": "22",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404061",
+    "gse10334_identical_gsm": "GSM261124",
+    "patient_id": "22",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404062",
+    "gse10334_identical_gsm": "GSM261125",
+    "patient_id": "23",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404063",
+    "gse10334_identical_gsm": "GSM261126",
+    "patient_id": "23",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404064",
+    "gse10334_identical_gsm": "GSM261127",
+    "patient_id": "23",
+    "label": "Unaffected",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404065",
+    "gse10334_identical_gsm": "GSM261128",
+    "patient_id": "24",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404066",
+    "gse10334_identical_gsm": "GSM261129",
+    "patient_id": "24",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404067",
+    "gse10334_identical_gsm": "GSM261130",
+    "patient_id": "25",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404068",
+    "gse10334_identical_gsm": "GSM261131",
+    "patient_id": "25",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404069",
+    "gse10334_identical_gsm": "GSM261132",
+    "patient_id": "26",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404070",
+    "gse10334_identical_gsm": "GSM261133",
+    "patient_id": "26",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404071",
+    "gse10334_identical_gsm": "GSM261134",
+    "patient_id": "26",
+    "label": "Unaffected",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404072",
+    "gse10334_identical_gsm": "GSM261135",
+    "patient_id": "27",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404073",
+    "gse10334_identical_gsm": "GSM261136",
+    "patient_id": "27",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404074",
+    "gse10334_identical_gsm": "GSM261137",
+    "patient_id": "27",
+    "label": "Unaffected",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404075",
+    "gse10334_identical_gsm": "GSM261138",
+    "patient_id": "28",
+    "label": "Unaffected",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404076",
+    "gse10334_identical_gsm": "GSM261139",
+    "patient_id": "28",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404077",
+    "gse10334_identical_gsm": "GSM261140",
+    "patient_id": "28",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404078",
+    "gse10334_identical_gsm": "GSM261141",
+    "patient_id": "29",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404079",
+    "gse10334_identical_gsm": "GSM261142",
+    "patient_id": "29",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404080",
+    "gse10334_identical_gsm": "GSM261143",
+    "patient_id": "29",
+    "label": "Unaffected",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404081",
+    "gse10334_identical_gsm": "GSM261147",
+    "patient_id": "30",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404082",
+    "gse10334_identical_gsm": "GSM261148",
+    "patient_id": "30",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404083",
+    "gse10334_identical_gsm": "GSM261149",
+    "patient_id": "31",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404084",
+    "gse10334_identical_gsm": "GSM261150",
+    "patient_id": "31",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404085",
+    "gse10334_identical_gsm": "GSM261151",
+    "patient_id": "31",
+    "label": "Unaffected",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404086",
+    "gse10334_identical_gsm": "GSM261152",
+    "patient_id": "32",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404087",
+    "gse10334_identical_gsm": "GSM261153",
+    "patient_id": "32",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404088",
+    "gse10334_identical_gsm": "GSM261154",
+    "patient_id": "32",
+    "label": "Unaffected",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404089",
+    "gse10334_identical_gsm": "GSM261155",
+    "patient_id": "33",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404090",
+    "gse10334_identical_gsm": "GSM261156",
+    "patient_id": "33",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404091",
+    "gse10334_identical_gsm": "GSM261157",
+    "patient_id": "34",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404092",
+    "gse10334_identical_gsm": "GSM261158",
+    "patient_id": "34",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404093",
+    "gse10334_identical_gsm": "GSM261159",
+    "patient_id": "34",
+    "label": "Unaffected",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404094",
+    "gse10334_identical_gsm": "GSM261160",
+    "patient_id": "35",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404095",
+    "gse10334_identical_gsm": "GSM261161",
+    "patient_id": "35",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404096",
+    "gse10334_identical_gsm": "GSM261162",
+    "patient_id": "35",
+    "label": "Unaffected",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404097",
+    "gse10334_identical_gsm": "GSM261163",
+    "patient_id": "36",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404098",
+    "gse10334_identical_gsm": "GSM261164",
+    "patient_id": "36",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404099",
+    "gse10334_identical_gsm": "GSM261165",
+    "patient_id": "36",
+    "label": "Unaffected",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404100",
+    "gse10334_identical_gsm": "GSM261166",
+    "patient_id": "37",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404101",
+    "gse10334_identical_gsm": "GSM261167",
+    "patient_id": "37",
+    "label": "Diseased",
+    "scan_year": "2005",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404102",
+    "gse10334_identical_gsm": "GSM261168",
+    "patient_id": "37",
+    "label": "Unaffected",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404103",
+    "gse10334_identical_gsm": "GSM261169",
+    "patient_id": "38",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404104",
+    "gse10334_identical_gsm": "GSM261170",
+    "patient_id": "38",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404105",
+    "gse10334_identical_gsm": "GSM261171",
+    "patient_id": "38",
+    "label": "Unaffected",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404106",
+    "gse10334_identical_gsm": "GSM261172",
+    "patient_id": "39",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404107",
+    "gse10334_identical_gsm": "GSM261173",
+    "patient_id": "39",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404108",
+    "gse10334_identical_gsm": "GSM261174",
+    "patient_id": "39",
+    "label": "Unaffected",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404109",
+    "gse10334_identical_gsm": "GSM261178",
+    "patient_id": "40",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404110",
+    "gse10334_identical_gsm": "GSM261179",
+    "patient_id": "40",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404111",
+    "gse10334_identical_gsm": "GSM261180",
+    "patient_id": "41",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404112",
+    "gse10334_identical_gsm": "GSM261181",
+    "patient_id": "41",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404113",
+    "gse10334_identical_gsm": "GSM261182",
+    "patient_id": "42",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404114",
+    "gse10334_identical_gsm": "GSM261183",
+    "patient_id": "42",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404115",
+    "gse10334_identical_gsm": "GSM261184",
+    "patient_id": "42",
+    "label": "Unaffected",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404116",
+    "gse10334_identical_gsm": "GSM261187",
+    "patient_id": "43",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404117",
+    "gse10334_identical_gsm": "GSM261188",
+    "patient_id": "43",
+    "label": "Unaffected",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404118",
+    "gse10334_identical_gsm": "GSM261189",
+    "patient_id": "44",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404119",
+    "gse10334_identical_gsm": "GSM261190",
+    "patient_id": "44",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404120",
+    "gse10334_identical_gsm": "GSM261191",
+    "patient_id": "45",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404121",
+    "gse10334_identical_gsm": "GSM261192",
+    "patient_id": "45",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404122",
+    "gse10334_identical_gsm": "GSM261193",
+    "patient_id": "45",
+    "label": "Unaffected",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404123",
+    "gse10334_identical_gsm": "GSM261194",
+    "patient_id": "46",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404124",
+    "gse10334_identical_gsm": "GSM261195",
+    "patient_id": "46",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404125",
+    "gse10334_identical_gsm": "GSM261196",
+    "patient_id": "46",
+    "label": "Unaffected",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404126",
+    "gse10334_identical_gsm": "GSM261197",
+    "patient_id": "47",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404127",
+    "gse10334_identical_gsm": "GSM261198",
+    "patient_id": "47",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404128",
+    "gse10334_identical_gsm": "GSM261199",
+    "patient_id": "47",
+    "label": "Unaffected",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404129",
+    "gse10334_identical_gsm": "GSM261200",
+    "patient_id": "48",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404130",
+    "gse10334_identical_gsm": "GSM261201",
+    "patient_id": "48",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404131",
+    "gse10334_identical_gsm": "GSM261202",
+    "patient_id": "48",
+    "label": "Unaffected",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404132",
+    "gse10334_identical_gsm": "GSM261203",
+    "patient_id": "49",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404133",
+    "gse10334_identical_gsm": "GSM261204",
+    "patient_id": "49",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404134",
+    "gse10334_identical_gsm": "GSM261205",
+    "patient_id": "49",
+    "label": "Unaffected",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404135",
+    "gse10334_identical_gsm": "GSM261209",
+    "patient_id": "50",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404136",
+    "gse10334_identical_gsm": "GSM261210",
+    "patient_id": "50",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404137",
+    "gse10334_identical_gsm": "GSM261211",
+    "patient_id": "52",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404138",
+    "gse10334_identical_gsm": "GSM261212",
+    "patient_id": "52",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404139",
+    "gse10334_identical_gsm": "GSM261213",
+    "patient_id": "53",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404140",
+    "gse10334_identical_gsm": "GSM261214",
+    "patient_id": "53",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404141",
+    "gse10334_identical_gsm": "GSM261215",
+    "patient_id": "54",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404142",
+    "gse10334_identical_gsm": "GSM261216",
+    "patient_id": "54",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404143",
+    "gse10334_identical_gsm": "GSM261217",
+    "patient_id": "54",
+    "label": "Unaffected",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404144",
+    "gse10334_identical_gsm": "GSM261218",
+    "patient_id": "55",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404145",
+    "gse10334_identical_gsm": "GSM261219",
+    "patient_id": "55",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404146",
+    "gse10334_identical_gsm": "GSM261220",
+    "patient_id": "55",
+    "label": "Unaffected",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404147",
+    "gse10334_identical_gsm": "GSM261221",
+    "patient_id": "56",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404148",
+    "gse10334_identical_gsm": "GSM261222",
+    "patient_id": "56",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404149",
+    "gse10334_identical_gsm": "GSM261223",
+    "patient_id": "56",
+    "label": "Unaffected",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404150",
+    "gse10334_identical_gsm": "GSM261224",
+    "patient_id": "58",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404151",
+    "gse10334_identical_gsm": "GSM261225",
+    "patient_id": "58",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404152",
+    "gse10334_identical_gsm": "GSM261226",
+    "patient_id": "58",
+    "label": "Unaffected",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404153",
+    "gse10334_identical_gsm": "GSM261227",
+    "patient_id": "59",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404154",
+    "gse10334_identical_gsm": "GSM261228",
+    "patient_id": "59",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404155",
+    "gse10334_identical_gsm": "GSM261229",
+    "patient_id": "59",
+    "label": "Unaffected",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404156",
+    "gse10334_identical_gsm": "GSM261230",
+    "patient_id": "60",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404157",
+    "gse10334_identical_gsm": "GSM261231",
+    "patient_id": "60",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404158",
+    "gse10334_identical_gsm": "GSM261232",
+    "patient_id": "61",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404159",
+    "gse10334_identical_gsm": "GSM261233",
+    "patient_id": "61",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404160",
+    "gse10334_identical_gsm": "GSM261234",
+    "patient_id": "61",
+    "label": "Unaffected",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404161",
+    "gse10334_identical_gsm": "GSM261235",
+    "patient_id": "62",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404162",
+    "gse10334_identical_gsm": "GSM261236",
+    "patient_id": "62",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404163",
+    "gse10334_identical_gsm": "GSM261237",
+    "patient_id": "62",
+    "label": "Unaffected",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404164",
+    "gse10334_identical_gsm": "GSM261238",
+    "patient_id": "63",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404165",
+    "gse10334_identical_gsm": "GSM261239",
+    "patient_id": "63",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404166",
+    "gse10334_identical_gsm": "GSM261240",
+    "patient_id": "63",
+    "label": "Unaffected",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404167",
+    "gse10334_identical_gsm": "GSM261241",
+    "patient_id": "64",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404168",
+    "gse10334_identical_gsm": "GSM261242",
+    "patient_id": "64",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404169",
+    "gse10334_identical_gsm": "GSM261243",
+    "patient_id": "64",
+    "label": "Unaffected",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404170",
+    "gse10334_identical_gsm": "GSM261244",
+    "patient_id": "65",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404171",
+    "gse10334_identical_gsm": "GSM261245",
+    "patient_id": "65",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404172",
+    "gse10334_identical_gsm": "GSM261246",
+    "patient_id": "65",
+    "label": "Unaffected",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404173",
+    "gse10334_identical_gsm": "GSM261247",
+    "patient_id": "66",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404174",
+    "gse10334_identical_gsm": "GSM261248",
+    "patient_id": "66",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404175",
+    "gse10334_identical_gsm": "GSM261249",
+    "patient_id": "66",
+    "label": "Unaffected",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404176",
+    "gse10334_identical_gsm": "GSM261250",
+    "patient_id": "67",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404177",
+    "gse10334_identical_gsm": "GSM261251",
+    "patient_id": "67",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404178",
+    "gse10334_identical_gsm": "GSM261252",
+    "patient_id": "68",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404179",
+    "gse10334_identical_gsm": "GSM261253",
+    "patient_id": "68",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404180",
+    "gse10334_identical_gsm": "GSM261254",
+    "patient_id": "68",
+    "label": "Unaffected",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404181",
+    "gse10334_identical_gsm": "GSM261255",
+    "patient_id": "69",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404182",
+    "gse10334_identical_gsm": "GSM261256",
+    "patient_id": "69",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404183",
+    "gse10334_identical_gsm": "GSM261257",
+    "patient_id": "69",
+    "label": "Unaffected",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404184",
+    "gse10334_identical_gsm": "GSM261261",
+    "patient_id": "70",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404185",
+    "gse10334_identical_gsm": "GSM261262",
+    "patient_id": "70",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404186",
+    "gse10334_identical_gsm": "GSM261263",
+    "patient_id": "71",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404187",
+    "gse10334_identical_gsm": "GSM261264",
+    "patient_id": "71",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404191",
+    "gse10334_identical_gsm": "GSM261268",
+    "patient_id": "73",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404192",
+    "gse10334_identical_gsm": "GSM261269",
+    "patient_id": "73",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404193",
+    "gse10334_identical_gsm": "GSM261270",
+    "patient_id": "74",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404194",
+    "gse10334_identical_gsm": "GSM261271",
+    "patient_id": "74",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404195",
+    "gse10334_identical_gsm": "GSM261272",
+    "patient_id": "74",
+    "label": "Unaffected",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404196",
+    "gse10334_identical_gsm": "GSM261273",
+    "patient_id": "75",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404197",
+    "gse10334_identical_gsm": "GSM261274",
+    "patient_id": "75",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404198",
+    "gse10334_identical_gsm": "GSM261275",
+    "patient_id": "76",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404199",
+    "gse10334_identical_gsm": "GSM261276",
+    "patient_id": "76",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404200",
+    "gse10334_identical_gsm": "GSM261277",
+    "patient_id": "76",
+    "label": "Unaffected",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404201",
+    "gse10334_identical_gsm": "GSM261278",
+    "patient_id": "77",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404202",
+    "gse10334_identical_gsm": "GSM261279",
+    "patient_id": "77",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404203",
+    "gse10334_identical_gsm": "GSM261280",
+    "patient_id": "77",
+    "label": "Unaffected",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404204",
+    "gse10334_identical_gsm": "GSM261281",
+    "patient_id": "78",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404205",
+    "gse10334_identical_gsm": "GSM261282",
+    "patient_id": "78",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404206",
+    "gse10334_identical_gsm": "GSM261283",
+    "patient_id": "78",
+    "label": "Unaffected",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404207",
+    "gse10334_identical_gsm": "GSM261287",
+    "patient_id": "80",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404208",
+    "gse10334_identical_gsm": "GSM261288",
+    "patient_id": "80",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404209",
+    "gse10334_identical_gsm": "GSM261289",
+    "patient_id": "81",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404210",
+    "gse10334_identical_gsm": "GSM261290",
+    "patient_id": "81",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404211",
+    "gse10334_identical_gsm": "GSM261291",
+    "patient_id": "82",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404212",
+    "gse10334_identical_gsm": "GSM261292",
+    "patient_id": "82",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404213",
+    "gse10334_identical_gsm": "GSM261294",
+    "patient_id": "83",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404214",
+    "gse10334_identical_gsm": "GSM261295",
+    "patient_id": "83",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404215",
+    "gse10334_identical_gsm": "GSM261296",
+    "patient_id": "83",
+    "label": "Unaffected",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404216",
+    "gse10334_identical_gsm": "GSM261297",
+    "patient_id": "84",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404217",
+    "gse10334_identical_gsm": "GSM261298",
+    "patient_id": "84",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404218",
+    "gse10334_identical_gsm": "GSM261299",
+    "patient_id": "85",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404219",
+    "gse10334_identical_gsm": "GSM261300",
+    "patient_id": "85",
+    "label": "Diseased",
+    "scan_year": "2006",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404220",
+    "gse10334_identical_gsm": "GSM261301",
+    "patient_id": "86",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404221",
+    "gse10334_identical_gsm": "GSM261302",
+    "patient_id": "86",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404222",
+    "gse10334_identical_gsm": "GSM261303",
+    "patient_id": "86",
+    "label": "Unaffected",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404223",
+    "gse10334_identical_gsm": "GSM261304",
+    "patient_id": "87",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404224",
+    "gse10334_identical_gsm": "GSM261305",
+    "patient_id": "87",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404225",
+    "gse10334_identical_gsm": "GSM261306",
+    "patient_id": "87",
+    "label": "Unaffected",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404226",
+    "gse10334_identical_gsm": "GSM261307",
+    "patient_id": "88",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404227",
+    "gse10334_identical_gsm": "GSM261308",
+    "patient_id": "88",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404228",
+    "gse10334_identical_gsm": "GSM261309",
+    "patient_id": "88",
+    "label": "Unaffected",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404229",
+    "gse10334_identical_gsm": "GSM261310",
+    "patient_id": "89",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404230",
+    "gse10334_identical_gsm": "GSM261311",
+    "patient_id": "89",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404231",
+    "gse10334_identical_gsm": "GSM261315",
+    "patient_id": "90",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404232",
+    "gse10334_identical_gsm": "GSM261316",
+    "patient_id": "90",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404233",
+    "gse10334_identical_gsm": "GSM261317",
+    "patient_id": "90",
+    "label": "Unaffected",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404234",
+    "gse10334_identical_gsm": "GSM261318",
+    "patient_id": "91",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404235",
+    "gse10334_identical_gsm": "GSM261319",
+    "patient_id": "91",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404236",
+    "gse10334_identical_gsm": "GSM261320",
+    "patient_id": "91",
+    "label": "Unaffected",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404237",
+    "gse10334_identical_gsm": "GSM261321",
+    "patient_id": "92",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404238",
+    "gse10334_identical_gsm": "GSM261322",
+    "patient_id": "92",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404239",
+    "gse10334_identical_gsm": "GSM261323",
+    "patient_id": "92",
+    "label": "Unaffected",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404240",
+    "gse10334_identical_gsm": "GSM261324",
+    "patient_id": "93",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404241",
+    "gse10334_identical_gsm": "GSM261325",
+    "patient_id": "93",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404242",
+    "gse10334_identical_gsm": "GSM261326",
+    "patient_id": "93",
+    "label": "Unaffected",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404243",
+    "gse10334_identical_gsm": "GSM261327",
+    "patient_id": "94",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404244",
+    "gse10334_identical_gsm": "GSM261328",
+    "patient_id": "94",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404245",
+    "gse10334_identical_gsm": "GSM261329",
+    "patient_id": "94",
+    "label": "Unaffected",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404246",
+    "gse10334_identical_gsm": "GSM261330",
+    "patient_id": "95",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404247",
+    "gse10334_identical_gsm": "GSM261331",
+    "patient_id": "95",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404248",
+    "gse10334_identical_gsm": "GSM261332",
+    "patient_id": "95",
+    "label": "Unaffected",
+    "scan_year": "2007",
+    "batch_flag": "Byte-Identical Overlap"
+  },
+  {
+    "gse16134_gsm": "GSM404249",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "98",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Unique 2004-2007"
+  },
+  {
+    "gse16134_gsm": "GSM404250",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "98",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Unique 2004-2007"
+  },
+  {
+    "gse16134_gsm": "GSM404251",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "98",
+    "label": "Unaffected",
+    "scan_year": "2007",
+    "batch_flag": "Unique 2004-2007"
+  },
+  {
+    "gse16134_gsm": "GSM404252",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "99",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Unique 2004-2007"
+  },
+  {
+    "gse16134_gsm": "GSM404253",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "99",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Unique 2004-2007"
+  },
+  {
+    "gse16134_gsm": "GSM404254",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "100",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Unique 2004-2007"
+  },
+  {
+    "gse16134_gsm": "GSM404255",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "100",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Unique 2004-2007"
+  },
+  {
+    "gse16134_gsm": "GSM404256",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "101",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Unique 2004-2007"
+  },
+  {
+    "gse16134_gsm": "GSM404257",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "101",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Unique 2004-2007"
+  },
+  {
+    "gse16134_gsm": "GSM404258",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "102",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Unique 2004-2007"
+  },
+  {
+    "gse16134_gsm": "GSM404259",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "102",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Unique 2004-2007"
+  },
+  {
+    "gse16134_gsm": "GSM404260",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "102",
+    "label": "Unaffected",
+    "scan_year": "2007",
+    "batch_flag": "Unique 2004-2007"
+  },
+  {
+    "gse16134_gsm": "GSM404261",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "104",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Unique 2004-2007"
+  },
+  {
+    "gse16134_gsm": "GSM404262",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "104",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Unique 2004-2007"
+  },
+  {
+    "gse16134_gsm": "GSM404263",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "105",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Unique 2004-2007"
+  },
+  {
+    "gse16134_gsm": "GSM404264",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "105",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Unique 2004-2007"
+  },
+  {
+    "gse16134_gsm": "GSM404265",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "106",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Unique 2004-2007"
+  },
+  {
+    "gse16134_gsm": "GSM404266",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "106",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Unique 2004-2007"
+  },
+  {
+    "gse16134_gsm": "GSM404267",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "106",
+    "label": "Unaffected",
+    "scan_year": "2007",
+    "batch_flag": "Unique 2004-2007"
+  },
+  {
+    "gse16134_gsm": "GSM404268",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "107",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Unique 2004-2007"
+  },
+  {
+    "gse16134_gsm": "GSM404269",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "107",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Unique 2004-2007"
+  },
+  {
+    "gse16134_gsm": "GSM404270",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "107",
+    "label": "Unaffected",
+    "scan_year": "2007",
+    "batch_flag": "Unique 2004-2007"
+  },
+  {
+    "gse16134_gsm": "GSM404271",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "108",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Unique 2004-2007"
+  },
+  {
+    "gse16134_gsm": "GSM404272",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "108",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Unique 2004-2007"
+  },
+  {
+    "gse16134_gsm": "GSM404273",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "108",
+    "label": "Unaffected",
+    "scan_year": "2007",
+    "batch_flag": "Unique 2004-2007"
+  },
+  {
+    "gse16134_gsm": "GSM404274",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "109",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Unique 2004-2007"
+  },
+  {
+    "gse16134_gsm": "GSM404275",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "109",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Unique 2004-2007"
+  },
+  {
+    "gse16134_gsm": "GSM404276",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "110",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Unique 2004-2007"
+  },
+  {
+    "gse16134_gsm": "GSM404277",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "110",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Unique 2004-2007"
+  },
+  {
+    "gse16134_gsm": "GSM404278",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "111",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Unique 2004-2007"
+  },
+  {
+    "gse16134_gsm": "GSM404279",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "111",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Unique 2004-2007"
+  },
+  {
+    "gse16134_gsm": "GSM404280",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "112",
+    "label": "Diseased",
+    "scan_year": "2008",
+    "batch_flag": "2008 Case-Only Batch"
+  },
+  {
+    "gse16134_gsm": "GSM404281",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "112",
+    "label": "Diseased",
+    "scan_year": "2008",
+    "batch_flag": "2008 Case-Only Batch"
+  },
+  {
+    "gse16134_gsm": "GSM404282",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "113",
+    "label": "Diseased",
+    "scan_year": "2007",
+    "batch_flag": "Unique 2004-2007"
+  },
+  {
+    "gse16134_gsm": "GSM404283",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "113",
+    "label": "Diseased",
+    "scan_year": "2008",
+    "batch_flag": "2008 Case-Only Batch"
+  },
+  {
+    "gse16134_gsm": "GSM404284",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "113",
+    "label": "Unaffected",
+    "scan_year": "2007",
+    "batch_flag": "Unique 2004-2007"
+  },
+  {
+    "gse16134_gsm": "GSM404285",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "115",
+    "label": "Diseased",
+    "scan_year": "2008",
+    "batch_flag": "2008 Case-Only Batch"
+  },
+  {
+    "gse16134_gsm": "GSM404286",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "115",
+    "label": "Diseased",
+    "scan_year": "2008",
+    "batch_flag": "2008 Case-Only Batch"
+  },
+  {
+    "gse16134_gsm": "GSM404287",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "116",
+    "label": "Diseased",
+    "scan_year": "2008",
+    "batch_flag": "2008 Case-Only Batch"
+  },
+  {
+    "gse16134_gsm": "GSM404288",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "116",
+    "label": "Diseased",
+    "scan_year": "2008",
+    "batch_flag": "2008 Case-Only Batch"
+  },
+  {
+    "gse16134_gsm": "GSM404289",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "117",
+    "label": "Diseased",
+    "scan_year": "2008",
+    "batch_flag": "2008 Case-Only Batch"
+  },
+  {
+    "gse16134_gsm": "GSM404290",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "117",
+    "label": "Diseased",
+    "scan_year": "2008",
+    "batch_flag": "2008 Case-Only Batch"
+  },
+  {
+    "gse16134_gsm": "GSM404291",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "118",
+    "label": "Diseased",
+    "scan_year": "2008",
+    "batch_flag": "2008 Case-Only Batch"
+  },
+  {
+    "gse16134_gsm": "GSM404292",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "118",
+    "label": "Diseased",
+    "scan_year": "2008",
+    "batch_flag": "2008 Case-Only Batch"
+  },
+  {
+    "gse16134_gsm": "GSM404293",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "119",
+    "label": "Diseased",
+    "scan_year": "2008",
+    "batch_flag": "2008 Case-Only Batch"
+  },
+  {
+    "gse16134_gsm": "GSM404294",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "119",
+    "label": "Diseased",
+    "scan_year": "2008",
+    "batch_flag": "2008 Case-Only Batch"
+  },
+  {
+    "gse16134_gsm": "GSM404295",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "120",
+    "label": "Diseased",
+    "scan_year": "2008",
+    "batch_flag": "2008 Case-Only Batch"
+  },
+  {
+    "gse16134_gsm": "GSM404296",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "120",
+    "label": "Diseased",
+    "scan_year": "2008",
+    "batch_flag": "2008 Case-Only Batch"
+  },
+  {
+    "gse16134_gsm": "GSM404297",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "121",
+    "label": "Diseased",
+    "scan_year": "2008",
+    "batch_flag": "2008 Case-Only Batch"
+  },
+  {
+    "gse16134_gsm": "GSM404298",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "121",
+    "label": "Diseased",
+    "scan_year": "2008",
+    "batch_flag": "2008 Case-Only Batch"
+  },
+  {
+    "gse16134_gsm": "GSM404299",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "123",
+    "label": "Diseased",
+    "scan_year": "2008",
+    "batch_flag": "2008 Case-Only Batch"
+  },
+  {
+    "gse16134_gsm": "GSM404300",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "123",
+    "label": "Diseased",
+    "scan_year": "2008",
+    "batch_flag": "2008 Case-Only Batch"
+  },
+  {
+    "gse16134_gsm": "GSM404301",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "124",
+    "label": "Diseased",
+    "scan_year": "2008",
+    "batch_flag": "2008 Case-Only Batch"
+  },
+  {
+    "gse16134_gsm": "GSM404302",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "124",
+    "label": "Diseased",
+    "scan_year": "2008",
+    "batch_flag": "2008 Case-Only Batch"
+  },
+  {
+    "gse16134_gsm": "GSM404303",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "125",
+    "label": "Diseased",
+    "scan_year": "2008",
+    "batch_flag": "2008 Case-Only Batch"
+  },
+  {
+    "gse16134_gsm": "GSM404304",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "125",
+    "label": "Diseased",
+    "scan_year": "2008",
+    "batch_flag": "2008 Case-Only Batch"
+  },
+  {
+    "gse16134_gsm": "GSM404305",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "126",
+    "label": "Diseased",
+    "scan_year": "2008",
+    "batch_flag": "2008 Case-Only Batch"
+  },
+  {
+    "gse16134_gsm": "GSM404306",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "126",
+    "label": "Diseased",
+    "scan_year": "2008",
+    "batch_flag": "2008 Case-Only Batch"
+  },
+  {
+    "gse16134_gsm": "GSM404307",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "127",
+    "label": "Diseased",
+    "scan_year": "2008",
+    "batch_flag": "2008 Case-Only Batch"
+  },
+  {
+    "gse16134_gsm": "GSM404308",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "127",
+    "label": "Diseased",
+    "scan_year": "2008",
+    "batch_flag": "2008 Case-Only Batch"
+  },
+  {
+    "gse16134_gsm": "GSM404309",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "129",
+    "label": "Diseased",
+    "scan_year": "2008",
+    "batch_flag": "2008 Case-Only Batch"
+  },
+  {
+    "gse16134_gsm": "GSM404310",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "129",
+    "label": "Diseased",
+    "scan_year": "2008",
+    "batch_flag": "2008 Case-Only Batch"
+  },
+  {
+    "gse16134_gsm": "GSM404311",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "130",
+    "label": "Diseased",
+    "scan_year": "2008",
+    "batch_flag": "2008 Case-Only Batch"
+  },
+  {
+    "gse16134_gsm": "GSM404312",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "130",
+    "label": "Diseased",
+    "scan_year": "2008",
+    "batch_flag": "2008 Case-Only Batch"
+  },
+  {
+    "gse16134_gsm": "GSM404313",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "131",
+    "label": "Diseased",
+    "scan_year": "2008",
+    "batch_flag": "2008 Case-Only Batch"
+  },
+  {
+    "gse16134_gsm": "GSM404314",
+    "gse10334_identical_gsm": "Unique to GSE16134",
+    "patient_id": "131",
+    "label": "Diseased",
+    "scan_year": "2008",
+    "batch_flag": "2008 Case-Only Batch"
+  }
+]
