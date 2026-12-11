@@ -49,6 +49,7 @@ from .stats import (
     logloss,
     logloss_batch,
     make_patient_folds,
+    nadeau_bengio_cv_ci,
     patient_clustered_bootstrap_ci,
     pca1,
     quantile_bins,
@@ -59,6 +60,18 @@ from .stats import (
 
 # Shared read-only context for forked/spawned repeat workers
 _REPEAT_CTX: dict[str, Any] = {}
+
+
+def _top_sig_gene_set(sig_matrix: pd.DataFrame | None, valid_genes: set[str], max_sig_genes: int) -> set[str]:
+    """Return the active top spread-ranked signature genes so disjoint panels reuse cached deconvolution bit-identically."""
+    if sig_matrix is None:
+        return set()
+    cand = [g for g in sig_matrix.index if str(g).strip() in valid_genes]
+    if len(cand) <= max_sig_genes:
+        return {str(g).strip() for g in cand}
+    S_sub = sig_matrix.loc[cand]
+    spread = S_sub.std(axis=1) / (S_sub.mean(axis=1) + 1.0)
+    return {str(g).strip() for g in spread.nlargest(max_sig_genes).index}
 
 
 def _compute_baseline_features_for_panel(
@@ -148,6 +161,8 @@ def _run_single_repeat_worker(args: tuple[int, list[tuple[np.ndarray, np.ndarray
     pb = {bl: np.zeros((n_p, N), dtype=np.float64) for bl in baselines}
     po = {bl: np.zeros((n_p, N), dtype=np.float64) for bl in baselines}
     pn = {bl: {nm: np.zeros((n_p, N, B), dtype=np.float64) for nm in null_designs} for bl in baselines}
+    r_fold_dll = {bl: np.full((n_p, len(folds)), np.nan, dtype=np.float64) for bl in baselines}
+    r_fold_dauc = {bl: np.full((n_p, len(folds)), np.nan, dtype=np.float64) for bl in baselines}
 
     for f_i, (tr, te) in enumerate(folds):
         y_tr = y[tr]
@@ -295,6 +310,8 @@ def _run_single_repeat_worker(args: tuple[int, list[tuple[np.ndarray, np.ndarray
                         pn[bl][nm][pi, te] = preds_b
                 else:
                     raise ValueError(f"Unknown evaluator '{evaluator}'.")
+                r_fold_dll[bl][pi, f_i] = logloss(y[te], pb[bl][pi, te]) - logloss(y[te], po[bl][pi, te])
+                r_fold_dauc[bl][pi, f_i] = fast_auc(y[te], po[bl][pi, te]) - fast_auc(y[te], pb[bl][pi, te])
 
     # Compute per-repeat metrics immediately to keep IPC payloads tiny
     r_base_auc = {bl: np.zeros(n_p) for bl in baselines}
@@ -315,7 +332,7 @@ def _run_single_repeat_worker(args: tuple[int, list[tuple[np.ndarray, np.ndarray
                 r_null_dll[bl][nm][pi] = ll0 - logloss_batch(y, pn[bl][nm][pi])
                 r_null_dauc[bl][nm][pi] = fast_auc_batch(y, pn[bl][nm][pi]) - auc0
 
-    return r_i, pb, po, r_base_auc, r_base_ll, r_obs_dll, r_obs_dauc, r_null_dll, r_null_dauc
+    return r_i, pb, po, r_base_auc, r_base_ll, r_obs_dll, r_obs_dauc, r_null_dll, r_null_dauc, r_fold_dll, r_fold_dauc
 
 
 def _run_single_rf_panel_repeat_worker(
@@ -362,6 +379,8 @@ def _run_single_rf_panel_repeat_worker(
     pb = {bl: np.zeros(N, dtype=np.float64) for bl in baselines}
     po = {bl: np.zeros(N, dtype=np.float64) for bl in baselines}
     pn = {bl: {nm: np.zeros((N, B), dtype=np.float64) for nm in null_designs} for bl in baselines}
+    r_fold_dll = {bl: np.full(len(folds), np.nan, dtype=np.float64) for bl in baselines}
+    r_fold_dauc = {bl: np.full(len(folds), np.nan, dtype=np.float64) for bl in baselines}
     p_set = {str(g).strip() for g in panels[pid]}
 
     for f_i, (tr, te) in enumerate(folds):
@@ -444,6 +463,8 @@ def _run_single_rf_panel_repeat_worker(
                         min_samples_leaf=rf_min_samples_leaf, n_jobs=rf_n_jobs,
                     )
                 pn[bl][nm][te] = preds_b
+            r_fold_dll[bl][f_i] = logloss(y[te], pb[bl][te]) - logloss(y[te], po[bl][te])
+            r_fold_dauc[bl][f_i] = fast_auc(y[te], po[bl][te]) - fast_auc(y[te], pb[bl][te])
 
     r_base_auc = {}
     r_base_ll = {}
@@ -461,7 +482,7 @@ def _run_single_rf_panel_repeat_worker(
             r_null_dll[bl][nm] = ll0 - logloss_batch(y, pn[bl][nm])
             r_null_dauc[bl][nm] = fast_auc_batch(y, pn[bl][nm]) - auc0
 
-    return r_i, pi, pb, po, r_base_auc, r_base_ll, r_obs_dll, r_obs_dauc, r_null_dll, r_null_dauc
+    return r_i, pi, pb, po, r_base_auc, r_base_ll, r_obs_dll, r_obs_dauc, r_null_dll, r_null_dauc, r_fold_dll, r_fold_dauc
 
 
 def _init_worker(ctx: dict[str, Any]):
@@ -491,9 +512,11 @@ def run_composition_benchmark(
     null_designs: tuple[str, ...] = ("unmatched", "fixed", "fold_adaptive", "per_fold_redraw"),
     baselines: tuple[str, ...] = ("1d", "multi_d"),
     n_boot: int = 300,
+    ci_method: str = "fixed_oof",
     bulk_is_log2: bool = True,
     nu_grid: tuple[float, ...] = (0.25, 0.5, 0.75),
     max_sig_genes: int = 500,
+    s_mode: bool = False,
     orthogonalize_features: bool = False,
     exclude_sig_genes_from_bg: bool = True,
     rf_n_estimators: int = 100,
@@ -506,19 +529,26 @@ def run_composition_benchmark(
 
     Parameters
     ----------
-    deconv_method : {"marker_proxy", "nnls", "nu_svr", "external", "none"}
+    deconv_method : {"marker_proxy", "nnls", "nu_svr", "nnls_smode", "nu_svr_smode", "external", "none"}
     evaluator : {"equal_weight_l2", "multivariate_l2", "random_forest"}
     null_designs : subset of ("unmatched", "fixed", "fold_adaptive", "per_fold_redraw", "frozen_discovery", "frozen_discovery_redraw")
+    ci_method : {"fixed_oof", "nadeau_bengio"}, default "fixed_oof"
+        Uncertainty interval method: conditional patient-clustered fixed-OOF bootstrap (`"fixed_oof"`)
+        or Nadeau-Bengio training-overlap-corrected repeated K-fold CV t-interval (`"nadeau_bengio"`).
+    s_mode : bool, default False
+        Enable CIBERSORTx S-mode-inspired Empirical Bayes cross-platform alignment for `nnls`/`nu_svr`.
     orthogonalize_features : bool, default False
         If True, residualize candidate and null panel features against [1, B_tr] within each training
         fold before fitting L2 evaluators to eliminate fixed-lambda penalty sharing on near-separable cohorts.
     exclude_sig_genes_from_bg : bool, default True
-        If True and `deconv_method` is `nnls` or `nu_svr`, exclude the spread-ranked top `max_sig_genes`
+        If True and `deconv_method` uses a signature matrix, exclude the spread-ranked top `max_sig_genes`
         signature genes from the random-null background pool whenever sufficient background genes remain.
     n_jobs : int
         Number of parallel worker processes across CV repeats (1 = sequential).
         Deterministic per-repeat seeds guarantee identical output for n_jobs=1 and n_jobs>1.
     """
+    if ci_method not in ("fixed_oof", "nadeau_bengio"):
+        raise ValueError(f"Unknown ci_method '{ci_method}'. Expected 'fixed_oof' or 'nadeau_bengio'.")
     X_arr = np.asarray(X, dtype=np.float64)
     y = np.asarray(label, dtype=int)
     pat = np.asarray(patient)
@@ -545,7 +575,7 @@ def run_composition_benchmark(
     max_panel_size = max((len(target_idx[pid]) for pid in pids), default=1)
     min_bg = max(max_panel_size, 2)
 
-    if deconv_method in ("nnls", "nu_svr") and sig_matrix is not None and exclude_sig_genes_from_bg:
+    if deconv_method in ("nnls", "nu_svr", "nnls_smode", "nu_svr_smode") and sig_matrix is not None and exclude_sig_genes_from_bg:
         cand_sig = [str(g).strip() for g in sig_matrix.index if str(g).strip() in g2i]
         if len(cand_sig) > max_sig_genes:
             S_sub = sig_matrix.loc[[g for g in sig_matrix.index if str(g).strip() in g2i]]
@@ -619,23 +649,27 @@ def run_composition_benchmark(
         external_props_arr, _ = estimate_composition(
             X_arr, genes_list, method="external", external_proportions=external_proportions
         )
-    elif deconv_method in ("nnls", "nu_svr"):
+    elif deconv_method in ("nnls", "nu_svr", "nnls_smode", "nu_svr_smode"):
         precomputed_deconv = {}
-        full_sig_genes = set(sig_matrix.index) if sig_matrix is not None else set()
+        active_sig_genes = _top_sig_gene_set(sig_matrix, set(g2i.keys()), max_sig_genes)
         cache: dict[frozenset[str], np.ndarray] = {}
         for pid in pids:
-            # Always exclude every target gene present anywhere in sig_matrix (never bypassed on fallback)
-            ov = frozenset(set(panels[pid]) & full_sig_genes) if full_sig_genes else frozenset(panels[pid])
+            # Exact cache key over active top-max_sig_genes while still passing full panel exclusion
+            p_set = {str(g).strip() for g in panels[pid]}
+            ov = frozenset(p_set & active_sig_genes) if active_sig_genes else frozenset(p_set)
             if ov not in cache:
                 props, _ = estimate_composition(
                     X_arr,
                     genes_list,
                     method=deconv_method,
                     sig_matrix=sig_matrix,
-                    exclude_genes=set(panels[pid]),
+                    exclude_genes=p_set,
                     bulk_is_log2=bulk_is_log2,
                     nu_grid=nu_grid,
                     max_sig_genes=max_sig_genes,
+                    s_mode=s_mode,
+                    smode_seed=seed,
+                    n_jobs=n_jobs,
                 )
                 cache[ov] = props
             precomputed_deconv[pid] = cache[ov]
@@ -682,6 +716,8 @@ def run_composition_benchmark(
     base_ll = {bl: np.zeros((n_p, n_repeats)) for bl in baselines}
     prob_base_all = {bl: np.zeros((n_p, n_repeats, N)) for bl in baselines}
     prob_obs_all = {bl: np.zeros((n_p, n_repeats, N)) for bl in baselines}
+    fold_dll_all = {bl: np.full((n_p, n_repeats, n_folds), np.nan) for bl in baselines}
+    fold_dauc_all = {bl: np.full((n_p, n_repeats, n_folds), np.nan) for bl in baselines}
     null_dll = {bl: {nm: np.zeros((n_p, n_repeats, B)) for nm in null_designs} for bl in baselines}
     null_dauc = {bl: {nm: np.zeros((n_p, n_repeats, B)) for nm in null_designs} for bl in baselines}
 
@@ -700,7 +736,7 @@ def run_composition_benchmark(
         else:
             rf_results = [_run_single_rf_panel_repeat_worker(t) for t in rf_tasks]
 
-        for r_i, pi, pb, po, r_bauc, r_bll, r_odll, r_odauc, r_ndll, r_ndauc in rf_results:
+        for r_i, pi, pb, po, r_bauc, r_bll, r_odll, r_odauc, r_ndll, r_ndauc, r_fdll, r_fdauc in rf_results:
             for bl in baselines:
                 prob_base_all[bl][pi, r_i, :] = pb[bl]
                 prob_obs_all[bl][pi, r_i, :] = po[bl]
@@ -708,6 +744,8 @@ def run_composition_benchmark(
                 base_ll[bl][pi, r_i] = r_bll[bl]
                 obs_dll[bl][pi, r_i] = r_odll[bl]
                 obs_dauc[bl][pi, r_i] = r_odauc[bl]
+                fold_dll_all[bl][pi, r_i, :] = r_fdll[bl]
+                fold_dauc_all[bl][pi, r_i, :] = r_fdauc[bl]
                 for nm in null_designs:
                     null_dll[bl][nm][pi, r_i, :] = r_ndll[bl][nm]
                     null_dauc[bl][nm][pi, r_i, :] = r_ndauc[bl][nm]
@@ -722,7 +760,7 @@ def run_composition_benchmark(
         else:
             results = [_run_single_repeat_worker((r_i, folds, ctx)) for r_i, folds in enumerate(repeats)]
 
-        for r_i, pb, po, r_bauc, r_bll, r_odll, r_odauc, r_ndll, r_ndauc in results:
+        for r_i, pb, po, r_bauc, r_bll, r_odll, r_odauc, r_ndll, r_ndauc, r_fdll, r_fdauc in results:
             for bl in baselines:
                 prob_base_all[bl][:, r_i, :] = pb[bl]
                 prob_obs_all[bl][:, r_i, :] = po[bl]
@@ -730,6 +768,8 @@ def run_composition_benchmark(
                 base_ll[bl][:, r_i] = r_bll[bl]
                 obs_dll[bl][:, r_i] = r_odll[bl]
                 obs_dauc[bl][:, r_i] = r_odauc[bl]
+                fold_dll_all[bl][:, r_i, :] = r_fdll[bl]
+                fold_dauc_all[bl][:, r_i, :] = r_fdauc[bl]
                 for nm in null_designs:
                     null_dll[bl][nm][:, r_i, :] = r_ndll[bl][nm]
                     null_dauc[bl][nm][:, r_i, :] = r_ndauc[bl][nm]
@@ -737,7 +777,14 @@ def run_composition_benchmark(
     boot_cache: dict[tuple[str, int], dict[str, float]] = {}
     for bl in baselines:
         for pi in range(n_p):
-            if n_boot > 0:
+            if ci_method == "nadeau_bengio":
+                boot_cache[(bl, pi)] = nadeau_bengio_cv_ci(
+                    fold_dll_all[bl][pi],
+                    fold_dauc_all[bl][pi],
+                    float(obs_dll[bl][pi].mean()),
+                    float(obs_dauc[bl][pi].mean()),
+                )
+            elif n_boot > 0:
                 boot_cache[(bl, pi)] = patient_clustered_bootstrap_ci(
                     y, pat, prob_base_all[bl][pi], prob_obs_all[bl][pi], n_boot=n_boot, seed=seed + 300 + pi
                 )
@@ -854,9 +901,11 @@ def run_full_audit(
     n_bins: int = 20,
     lam: float = 1.0,
     n_boot: int = 300,
+    ci_method: str = "fixed_oof",
     seed: int = 42,
     bulk_is_log2: bool = True,
     max_sig_genes: int = 500,
+    s_mode: bool = False,
     orthogonalize_features: bool = False,
     exclude_sig_genes_from_bg: bool = True,
     n_jobs: int = 1,
@@ -919,8 +968,10 @@ def run_full_audit(
                 seed=seed,
                 null_designs=null_designs,
                 n_boot=n_boot,
+                ci_method=ci_method,
                 bulk_is_log2=bulk_is_log2,
                 max_sig_genes=max_sig_genes,
+                s_mode=s_mode,
                 orthogonalize_features=orthogonalize_features,
                 exclude_sig_genes_from_bg=exclude_sig_genes_from_bg,
                 n_jobs=n_jobs,
@@ -1025,3 +1076,322 @@ def run_full_audit(
         "sigqc_df": sigqc_df,
         "benchmark_df": benchmark_df,
     }
+
+
+def _zscore_by_strata(M: np.ndarray, strata: np.ndarray | None) -> np.ndarray:
+    """Unlabeled column-wise z-standardization overall or within each external cohort stratum."""
+    arr = np.asarray(M, dtype=np.float64)
+    is_1d = arr.ndim == 1
+    if is_1d:
+        arr = arr[:, None]
+    out = np.empty_like(arr, dtype=np.float64)
+    if strata is None:
+        mu = arr.mean(axis=0, keepdims=True)
+        sd = arr.std(axis=0, ddof=1, keepdims=True)
+        sd = np.where(~np.isfinite(sd) | (sd < 1e-8), 1.0, sd)
+        out = (arr - mu) / sd
+    else:
+        st_arr = np.asarray(strata)
+        for st in pd.unique(st_arr):
+            mask = st_arr == st
+            sub = arr[mask]
+            mu = sub.mean(axis=0, keepdims=True)
+            sd = sub.std(axis=0, ddof=1, keepdims=True)
+            sd = np.where(~np.isfinite(sd) | (sd < 1e-8), 1.0, sd)
+            out[mask] = (sub - mu) / sd
+    return out[:, 0] if is_1d else out
+
+
+def run_frozen_external_transfer(
+    X_disc: np.ndarray,
+    gene_names_disc: list[str],
+    label_disc: np.ndarray,
+    X_ext: np.ndarray,
+    gene_names_ext: list[str],
+    label_ext: np.ndarray,
+    panels: dict[str, list[str]],
+    compartment_markers: dict[str, list[str]] | None = None,
+    sig_matrix: pd.DataFrame | None = None,
+    deconv_method: str = "marker_proxy",
+    directions: dict[str, dict[str, int]] | None = None,
+    ext_strata: np.ndarray | list[str] | None = None,
+    B: int = 1000,
+    n_bins: int = 20,
+    lam: float = 1.0,
+    n_boot: int = 1000,
+    seed: int = 42,
+    disc_is_log2: bool = True,
+    ext_is_log2: bool = True,
+    max_sig_genes: int = 500,
+    n_jobs: int = 1,
+) -> pd.DataFrame:
+    """Zero-refit cross-platform frozen-model external transfer audit for small external cohorts.
+
+    Fits 100% of logistic regression slopes, gene sign orientations, and Track 2 |t|-quantile bins
+    strictly on the discovery cohort `(X_disc, label_disc)` with zero access to external labels
+    during model training or null construction, then scores external cohort `(X_ext, label_ext)`
+    using frozen slopes (applying only the known marginal log-prior-odds intercept offset for
+    proper cross-entropy scaling alongside rank-invariant ΔAUC).
+    """
+    Xd_raw = np.asarray(X_disc, dtype=np.float64)
+    Xe_raw = np.asarray(X_ext, dtype=np.float64)
+    yd = np.asarray(label_disc, dtype=int)
+    ye = np.asarray(label_ext, dtype=int)
+    strata_arr = np.asarray(ext_strata) if ext_strata is not None else None
+
+    g_disc = [str(g).strip() for g in gene_names_disc]
+    g_ext = [str(g).strip() for g in gene_names_ext]
+    ext_map = {g: i for i, g in enumerate(g_ext)}
+    shared_genes: list[str] = []
+    d_idx_list: list[int] = []
+    e_idx_list: list[int] = []
+    seen_sh: set[str] = set()
+    for i, g in enumerate(g_disc):
+        if g in ext_map and g not in seen_sh:
+            seen_sh.add(g)
+            shared_genes.append(g)
+            d_idx_list.append(i)
+            e_idx_list.append(ext_map[g])
+
+    X_d = Xd_raw[:, d_idx_list]
+    X_e = Xe_raw[:, e_idx_list]
+    g2i = {g: i for i, g in enumerate(shared_genes)}
+
+    Z_d = _zscore_by_strata(X_d, None)
+    Z_e = _zscore_by_strata(X_e, strata_arr)
+
+    # Strictly discovery-only Welch t signs and 20-bin |t| strata (zero external label access)
+    t_disc = welch_t(X_d, yd)
+    sgn_disc = np.where(t_disc >= 0.0, 1.0, -1.0)
+    bins_disc = quantile_bins(np.abs(t_disc), n_bins=n_bins)
+    SZ_d = Z_d * sgn_disc[None, :]
+    SZ_e = Z_e * sgn_disc[None, :]
+
+    pids = [pid for pid, gs in panels.items() if any(str(g).strip() in g2i for g in gs)]
+    target_idx = {
+        pid: np.asarray([g2i[str(g).strip()] for g in panels[pid] if str(g).strip() in g2i], dtype=np.int32)
+        for pid in pids
+    }
+    target_genes_mapped = {
+        pid: [str(g).strip() for g in panels[pid] if str(g).strip() in g2i]
+        for pid in pids
+    }
+
+    excl: set[str] = {str(g).strip() for gs in panels.values() for g in gs}
+    if compartment_markers:
+        excl |= {str(g).strip() for gs in compartment_markers.values() for g in gs}
+    max_p = max((len(target_idx[pid]) for pid in pids), default=1)
+    min_bg = max(max_p, 2)
+    if deconv_method in ("nnls", "nu_svr", "nnls_smode", "nu_svr_smode") and sig_matrix is not None:
+        cand_sig = [str(g).strip() for g in sig_matrix.index if str(g).strip() in g2i]
+        if len(cand_sig) > max_sig_genes:
+            S_sub = sig_matrix.loc[[g for g in sig_matrix.index if str(g).strip() in g2i]]
+            spread = S_sub.std(axis=1) / (S_sub.mean(axis=1) + 1.0)
+            sig_top_set = {str(g).strip() for g in spread.nlargest(max_sig_genes).index}
+        else:
+            sig_top_set = set(cand_sig)
+        if len([g for g in shared_genes if g not in (excl | sig_top_set)]) >= max(min_bg, n_bins * 2):
+            excl |= sig_top_set
+
+    bg_gidx = np.asarray([g2i[g] for g in shared_genes if g not in excl], dtype=np.int32)
+    if len(bg_gidx) < min_bg:
+        raise ValueError(f"Insufficient shared background genes ({len(bg_gidx)}) for frozen external transfer.")
+    bg_by_bin_disc = {b: bg_gidx[bins_disc[bg_gidx] == b] for b in range(n_bins)}
+
+    # Precompute target-excluded composition features on discovery and external cohorts separately
+    comp_cache: dict[frozenset[str], tuple[np.ndarray, np.ndarray]] = {}
+    active_sig_genes = _top_sig_gene_set(sig_matrix, set(g2i.keys()), max_sig_genes)
+    all_mk_genes = {str(g).strip() for gs in (compartment_markers or {}).values() for g in gs}
+
+    def _get_comp_pair(pid: str) -> tuple[np.ndarray, np.ndarray]:
+        p_set = {str(g).strip() for g in panels[pid]}
+        if deconv_method == "marker_proxy":
+            assert compartment_markers is not None
+            key = frozenset(p_set & all_mk_genes)
+            if key not in comp_cache:
+                cd_cols, ce_cols = [], []
+                for comp_name, genes in compartment_markers.items():
+                    cidx = [g2i[str(g).strip()] for g in genes if str(g).strip() in g2i and str(g).strip() not in p_set]
+                    if not cidx:
+                        raise ValueError(f"No markers left for '{comp_name}' after excluding '{pid}'.")
+                    cd_cols.append(Z_d[:, cidx].mean(axis=1))
+                    ce_cols.append(Z_e[:, cidx].mean(axis=1))
+                comp_cache[key] = (
+                    _zscore_by_strata(np.column_stack(cd_cols), None),
+                    _zscore_by_strata(np.column_stack(ce_cols), strata_arr),
+                )
+            return comp_cache[key]
+        if deconv_method in ("nnls", "nu_svr", "nnls_smode", "nu_svr_smode"):
+            assert sig_matrix is not None
+            key = frozenset(p_set & active_sig_genes) if active_sig_genes else frozenset(p_set)
+            if key not in comp_cache:
+                pd_arr, _ = estimate_composition(
+                    X_d, shared_genes, method=deconv_method, sig_matrix=sig_matrix,
+                    exclude_genes=p_set, bulk_is_log2=disc_is_log2, max_sig_genes=max_sig_genes, smode_seed=seed, n_jobs=n_jobs,
+                )
+                if strata_arr is None:
+                    pe_arr, _ = estimate_composition(
+                        X_e, shared_genes, method=deconv_method, sig_matrix=sig_matrix,
+                        exclude_genes=p_set, bulk_is_log2=ext_is_log2, max_sig_genes=max_sig_genes, smode_seed=seed, n_jobs=n_jobs,
+                    )
+                else:
+                    pe_arr = np.zeros((X_e.shape[0], pd_arr.shape[1]), dtype=np.float64)
+                    for st in pd.unique(strata_arr):
+                        mask = strata_arr == st
+                        pe_sub, _ = estimate_composition(
+                            X_e[mask], shared_genes, method=deconv_method, sig_matrix=sig_matrix,
+                            exclude_genes=p_set, bulk_is_log2=ext_is_log2, max_sig_genes=max_sig_genes, smode_seed=seed, n_jobs=n_jobs,
+                        )
+                        pe_arr[mask] = pe_sub
+                comp_cache[key] = (
+                    _zscore_by_strata(pd_arr, None),
+                    _zscore_by_strata(pe_arr, strata_arr),
+                )
+            return comp_cache[key]
+        raise ValueError(f"Unsupported deconv_method '{deconv_method}' for run_frozen_external_transfer.")
+
+    def _sigm(z: np.ndarray) -> np.ndarray:
+        return 1.0 / (1.0 + np.exp(-np.clip(z, -30.0, 30.0)))
+
+    p_d_prev = float(np.clip(np.mean(yd), EPS, 1.0 - EPS))
+    p_e_prev = float(np.clip(np.mean(ye), EPS, 1.0 - EPS))
+    delta_b0 = float(np.log(p_e_prev / (1.0 - p_e_prev)) - np.log(p_d_prev / (1.0 - p_d_prev)))
+
+    # Stratified bootstrap index groups on external cohort (preserves case/control and study strata)
+    boot_groups: list[np.ndarray] = []
+    if strata_arr is None:
+        for cls in (0, 1):
+            idx_g = np.where(ye == cls)[0]
+            if idx_g.size > 0:
+                boot_groups.append(idx_g)
+    else:
+        for st in pd.unique(strata_arr):
+            for cls in (0, 1):
+                idx_g = np.where((strata_arr == st) & (ye == cls))[0]
+                if idx_g.size > 0:
+                    boot_groups.append(idx_g)
+
+    rows_by_null: dict[str, list[dict[str, Any]]] = {"unmatched": [], "frozen_discovery": []}
+
+    for pi, pid in enumerate(pids):
+        C_d, C_e = _get_comp_pair(pid)
+        t_idx = target_idx[pid]
+        mapped_g = target_genes_mapped[pid]
+        dir_map = (directions or {}).get(pid, {})
+        if dir_map and all(g in dir_map for g in mapped_g):
+            p_sgn = np.array([dir_map[g] for g in mapped_g], dtype=np.float64)
+            sd_raw = (Z_d[:, t_idx] * p_sgn[None, :]).mean(axis=1)
+            se_raw = (Z_e[:, t_idx] * p_sgn[None, :]).mean(axis=1)
+        else:
+            sd_raw = SZ_d[:, t_idx].mean(axis=1)
+            se_raw = SZ_e[:, t_idx].mean(axis=1)
+        s_d = _zscore_by_strata(sd_raw, None)
+        s_e = _zscore_by_strata(se_raw, strata_arr)
+
+        pc1_e, _, _, _ = pca1(C_e, C_e)
+        abs_corr_1d = float(abs(np.corrcoef(s_e, pc1_e)[0, 1])) if np.std(s_e) > 1e-8 and np.std(pc1_e) > 1e-8 else float("nan")
+        standalone_ext_auc = fast_auc(ye, s_e)
+
+        # Fit frozen discovery models strictly on (C_d, s_d, yd)
+        beta_base = fit_logistic(C_d, yd, lam=lam)
+        beta_obs = fit_logistic(np.column_stack([C_d, s_d]), yd, lam=lam)
+
+        eta_base = beta_base[0] + C_e @ beta_base[1:]
+        eta_obs = beta_obs[0] + C_e @ beta_obs[1:-1] + s_e * beta_obs[-1]
+
+        pb_e = _sigm(eta_base + delta_b0)
+        po_e = _sigm(eta_obs + delta_b0)
+        ll0 = logloss(ye, pb_e)
+        auc0 = fast_auc(ye, pb_e)
+        obs_dll = float(ll0 - logloss(ye, po_e))
+        obs_dauc = float(fast_auc(ye, po_e) - auc0)
+        obs_dll_raw = float(logloss(ye, _sigm(eta_base)) - logloss(ye, _sigm(eta_obs)))
+
+        # External stratified bootstrap 95% CI
+        if n_boot > 0:
+            rng_b = np.random.default_rng(seed + 300 + pi)
+            pb_c = np.clip(pb_e, EPS, 1.0 - EPS)
+            po_c = np.clip(po_e, EPS, 1.0 - EPS)
+            sample_dll = -(ye * np.log(pb_c) + (1 - ye) * np.log(1 - pb_c)) + (ye * np.log(po_c) + (1 - ye) * np.log(1 - po_c))
+            b_dll = np.empty(n_boot, dtype=np.float64)
+            b_dauc = np.empty(n_boot, dtype=np.float64)
+            for bi in range(n_boot):
+                b_idx = np.concatenate([rng_b.choice(g, size=len(g), replace=True) for g in boot_groups])
+                b_dll[bi] = float(sample_dll[b_idx].mean())
+                b_dauc[bi] = fast_auc(ye[b_idx], po_e[b_idx]) - fast_auc(ye[b_idx], pb_e[b_idx])
+            ci_lo_dll, ci_hi_dll = float(np.quantile(b_dll, 0.025)), float(np.quantile(b_dll, 0.975))
+            fin_a = b_dauc[np.isfinite(b_dauc)]
+            ci_lo_dauc = float(np.quantile(fin_a, 0.025)) if fin_a.size else float("nan")
+            ci_hi_dauc = float(np.quantile(fin_a, 0.975)) if fin_a.size else float("nan")
+        else:
+            ci_lo_dll = ci_hi_dll = ci_lo_dauc = ci_hi_dauc = float("nan")
+
+        null_panels_map = {
+            "unmatched": draw_unmatched_random_panels(
+                np.random.default_rng(seed + 4100 + pi), bg_gidx, len(t_idx), B
+            ),
+            "frozen_discovery": draw_distinct_by_bins(
+                np.random.default_rng(seed + 5000 + pi), bg_by_bin_disc, bins_disc[t_idx], B
+            ),
+        }
+
+        for nm, ni in null_panels_map.items():
+            S_null_d = _zscore_by_strata(SZ_d[:, ni].mean(axis=2), None)
+            S_null_e = _zscore_by_strata(SZ_e[:, ni].mean(axis=2), strata_arr)
+            W_null = fit_logistic_batch(C_d, S_null_d, yd, lam=lam)
+            eta_null = W_null[:, 0][None, :] + C_e @ W_null[:, 1:-1].T + S_null_e * W_null[:, -1][None, :]
+            pn_e = _sigm(eta_null + delta_b0)
+            nll = ll0 - logloss_batch(ye, pn_e)
+            nauc = fast_auc_batch(ye, pn_e) - auc0
+            k_ll = int((nll >= obs_dll).sum())
+            k_auc = int((nauc >= obs_dauc).sum())
+            pll = float((1 + k_ll) / (1 + B))
+            pauc = float((1 + k_auc) / (1 + B))
+            _, cp_ll_hi = clopper_pearson_ci(k_ll, B)
+            _, cp_auc_hi = clopper_pearson_ci(k_auc, B)
+            rows_by_null[nm].append(
+                {
+                    "panel_id": pid,
+                    "n_genes_total": len(panels[pid]),
+                    "n_genes_mapped": len(t_idx),
+                    "deconv_method": deconv_method,
+                    "null_design": nm,
+                    "B": B,
+                    "standalone_ext_auc": standalone_ext_auc,
+                    "abs_corr_1d_comp": abs_corr_1d,
+                    "base_auc": auc0,
+                    "obs_dll": obs_dll,
+                    "obs_dll_raw": obs_dll_raw,
+                    "ci_lo_dll": ci_lo_dll,
+                    "ci_hi_dll": ci_hi_dll,
+                    "null_med_dll": float(np.median(nll)),
+                    "null_sd_dll": float(np.std(nll, ddof=1)),
+                    "null_p95_dll": float(np.quantile(nll, 0.95)),
+                    "k_dll": k_ll,
+                    "p_dll": pll,
+                    "cp_hi_dll": cp_ll_hi,
+                    "obs_dauc": obs_dauc,
+                    "ci_lo_dauc": ci_lo_dauc,
+                    "ci_hi_dauc": ci_hi_dauc,
+                    "null_med_dauc": float(np.median(nauc)),
+                    "null_sd_dauc": float(np.std(nauc, ddof=1)),
+                    "null_p95_dauc": float(np.quantile(nauc, 0.95)),
+                    "k_dauc": k_auc,
+                    "p_dauc": pauc,
+                    "cp_hi_dauc": cp_auc_hi,
+                }
+            )
+
+    all_rows: list[dict[str, Any]] = []
+    for nm, tmp in rows_by_null.items():
+        q_ll = bh_fdr([r["p_dll"] for r in tmp])
+        q_auc = bh_fdr([r["p_dauc"] for r in tmp])
+        for row, ql, qa in zip(tmp, q_ll, q_auc):
+            row["q_dll"] = float(ql)
+            row["q_dauc"] = float(qa)
+            ci_ok_ll = bool(np.isfinite(row["ci_lo_dll"]) and row["ci_lo_dll"] > 0.0)
+            ci_ok_auc = bool(np.isfinite(row["ci_lo_dauc"]) and row["ci_lo_dauc"] > 0.0)
+            row["positive_primary"] = bool((ql < 0.05) and ci_ok_ll and (row["obs_dll"] > row["null_p95_dll"]))
+            row["positive_secondary_dauc"] = bool((qa < 0.05) and ci_ok_auc and (row["obs_dauc"] > row["null_p95_dauc"]))
+            all_rows.append(row)
+    return pd.DataFrame(all_rows)

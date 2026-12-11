@@ -190,6 +190,7 @@ def _cmd_baseline(args: argparse.Namespace) -> int:
         sig_matrix=sig,
         bulk_is_log2=not args.no_log2,
         max_sig_genes=args.max_sig_genes,
+        s_mode=args.s_mode,
     )
     df_props = pd.DataFrame(props, index=bulk["sample_ids"], columns=comp_names)
     df_props.to_csv(out_csv)
@@ -245,9 +246,11 @@ def _cmd_audit(args: argparse.Namespace) -> int:
         n_bins=args.n_bins,
         lam=args.lam,
         n_boot=args.n_boot,
+        ci_method=args.ci_method,
         seed=args.seed,
         bulk_is_log2=not args.no_log2,
         max_sig_genes=args.max_sig_genes,
+        s_mode=args.s_mode,
         orthogonalize_features=args.orthogonalize_features,
         n_jobs=args.n_jobs,
     )
@@ -395,11 +398,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_base.add_argument("--expr", help="Alias for --matrix")
     p_base.add_argument("--gene2probe", help="Optional JSON probe-to-gene map")
     p_base.add_argument("--transpose", action="store_true", help="Transpose CSV/TSV matrix from genes x samples to samples x genes")
-    p_base.add_argument("--method", choices=["marker_proxy", "nnls", "nu_svr"], default="marker_proxy")
+    p_base.add_argument("--method", choices=["marker_proxy", "nnls", "nu_svr", "nnls_smode", "nu_svr_smode"], default="marker_proxy")
     p_base.add_argument("--markers", help="Compartment markers JSON/CSV")
     p_base.add_argument("--sig-matrix", help="Single-cell signature matrix CSV/TSV")
     p_base.add_argument("--ref", help="Alias for --sig-matrix")
     p_base.add_argument("--max-sig-genes", type=int, default=500, help="Max signature genes for nnls/nu_svr")
+    p_base.add_argument("--s-mode", action="store_true", help="Enable Empirical Bayes S-mode cross-platform alignment for nnls/nu_svr")
     p_base.add_argument("--no-log2", action="store_true", help="Indicate bulk matrix is already linear-scale (not log2)")
     p_base.add_argument("--outdir", help="Output directory")
     p_base.add_argument("--out", help="Output directory or CSV file path (alias for --outdir)")
@@ -422,7 +426,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_aud.add_argument("--ref", help="Alias for --sig-matrix")
     p_aud.add_argument("--external-props", "--proportions", dest="external_props", help="External deconvolution proportions CSV/TSV")
     p_aud.add_argument("--discovery-abs-t", help="Discovery-cohort |t| JSON/CSV/TSV for frozen_discovery null")
-    p_aud.add_argument("--deconv", default="marker_proxy", help="Comma-separated: marker_proxy,nnls,nu_svr,external,none")
+    p_aud.add_argument("--deconv", default="marker_proxy", help="Comma-separated: marker_proxy,nnls,nu_svr,nnls_smode,nu_svr_smode,external,none")
     p_aud.add_argument("--evaluators", default="equal_weight_l2", help="Comma-separated: equal_weight_l2,multivariate_l2,random_forest")
     p_aud.add_argument("--model", help="Alias for --evaluators")
     p_aud.add_argument("--nulls", default="unmatched,fixed,fold_adaptive,per_fold_redraw")
@@ -433,8 +437,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_aud.add_argument("--n-bins", type=int, default=20, help="Number of |t| quantile bins for Track 2 matching")
     p_aud.add_argument("--lam", type=float, default=1.0, help="Ridge penalty lambda for L2 logistic evaluators")
     p_aud.add_argument("--max-sig-genes", type=int, default=500, help="Max signature genes for nnls/nu_svr")
+    p_aud.add_argument("--s-mode", action="store_true", help="Enable Empirical Bayes S-mode cross-platform alignment for nnls/nu_svr")
     p_aud.add_argument("--no-log2", action="store_true", help="Indicate bulk matrix is already linear-scale (not log2)")
     p_aud.add_argument("--orthogonalize-features", action="store_true", help="Orthogonalize candidate/null features against baseline inside each CV fold to prevent L2 penalty sharing")
+    p_aud.add_argument("--ci-method", choices=["fixed_oof", "nadeau_bengio"], default="fixed_oof", help="95%% CI estimator: fixed_oof bootstrap or nadeau_bengio overlap-corrected CV t-interval")
     p_aud.add_argument("--n-boot", type=int, default=300)
     p_aud.add_argument("--n-jobs", type=int, default=1)
     p_aud.add_argument("--seed", type=int, default=42)

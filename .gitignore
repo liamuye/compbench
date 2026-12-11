@@ -16,6 +16,7 @@ venv/
 
 # Large raw GEO archives downloaded by experiment scripts
 data/psoriasis_raw/
+data/oral_ext_raw/
 
 # Transient CLI demo outputs
 results/demo_run/

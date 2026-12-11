@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import re
 import warnings
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -236,30 +237,30 @@ def _solve_nu_svr_sample(
     best_rmse = np.inf
     best_w = None
     had_conv_warn = False
-    with warnings.catch_warnings(record=True) as caught:
-        warnings.simplefilter("always", ConvergenceWarning)
-        for nu in nu_grid:
-            try:
-                model = NuSVR(kernel="linear", nu=float(nu), C=1.0, max_iter=10000)
-                model.fit(S_safe, y_safe)
-                w = np.clip(model.coef_.ravel(), 0.0, None)
-                if not np.all(np.isfinite(w)):
-                    continue
-                s = float(w.sum())
-                if s <= 1e-12:
-                    continue
-                w = w / s
-                # Select optimal nu by true linear-space scale-aligned RMSE: min ||y_lin - alpha * (S_lin @ w)||_2
-                pred_lin = S_lin @ w
-                denom = float(np.dot(pred_lin, pred_lin))
-                alpha = max(float(np.dot(y_lin, pred_lin) / denom), 0.0) if denom > 1e-12 else 1.0
-                rmse = float(np.sqrt(np.mean((y_lin - alpha * pred_lin) ** 2)))
-                if np.isfinite(rmse) and rmse < best_rmse:
-                    best_rmse = rmse
-                    best_w = w
-            except ValueError:
+    for nu in nu_grid:
+        try:
+            model = NuSVR(kernel="linear", nu=float(nu), C=1.0, max_iter=10000)
+            model.fit(S_safe, y_safe)
+            n_it = getattr(model, "n_iter_", 0)
+            if int(np.max(n_it)) >= 10000:
+                had_conv_warn = True
+            w = np.clip(model.coef_.ravel(), 0.0, None)
+            if not np.all(np.isfinite(w)):
                 continue
-        had_conv_warn = any(issubclass(w_item.category, ConvergenceWarning) for w_item in caught)
+            s = float(w.sum())
+            if s <= 1e-12:
+                continue
+            w = w / s
+            # Select optimal nu by true linear-space scale-aligned RMSE: min ||y_lin - alpha * (S_lin @ w)||_2
+            pred_lin = S_lin @ w
+            denom = float(np.dot(pred_lin, pred_lin))
+            alpha = max(float(np.dot(y_lin, pred_lin) / denom), 0.0) if denom > 1e-12 else 1.0
+            rmse = float(np.sqrt(np.mean((y_lin - alpha * pred_lin) ** 2)))
+            if np.isfinite(rmse) and rmse < best_rmse:
+                best_rmse = rmse
+                best_w = w
+        except ValueError:
+            continue
     fell_back = False
     if best_w is None:
         # Rare numerical fallback to row-weighted NNLS on linear coordinates
@@ -268,6 +269,90 @@ def _solve_nu_svr_sample(
         s = float(w.sum())
         best_w = w / s if s > 1e-12 else np.full(S_lin.shape[1], 1.0 / S_lin.shape[1])
     return best_w, fell_back, had_conv_warn
+
+
+def _eb_batch_params(Z_b: np.ndarray, max_iter: int = 30, tol: float = 1e-6) -> tuple[np.ndarray, np.ndarray]:
+    """Parametric Empirical Bayes (ComBat) location-scale shrinkage for one batch."""
+    nb = float(Z_b.shape[0])
+    g_hat = Z_b.mean(axis=0)
+    d2_hat = np.maximum(Z_b.var(axis=0, ddof=1), 1e-4)
+    g_bar = float(np.mean(g_hat))
+    tau2 = max(float(np.var(g_hat, ddof=1)), 1e-6)
+    m_d = float(np.mean(d2_hat))
+    s2_d = max(float(np.var(d2_hat, ddof=1)), 1e-6)
+    lam_ig = (m_d * m_d + 2.0 * s2_d) / s2_d
+    theta_ig = (m_d * m_d * m_d + m_d * s2_d) / s2_d
+
+    g_star = g_hat.copy()
+    d2_star = d2_hat.copy()
+    for _ in range(max_iter):
+        g_new = (nb * tau2 * g_hat + d2_star * g_bar) / np.maximum(nb * tau2 + d2_star, 1e-12)
+        sum_sq = np.sum((Z_b - g_new[None, :]) ** 2, axis=0)
+        d2_new = (theta_ig + 0.5 * sum_sq) / np.maximum(0.5 * nb + lam_ig - 1.0, 1e-6)
+        d2_new = np.maximum(d2_new, 1e-4)
+        diff = max(
+            float(np.max(np.abs(g_new - g_star) / np.maximum(np.abs(g_star), 1e-6))),
+            float(np.max(np.abs(d2_new - d2_star) / np.maximum(d2_star, 1e-6))),
+        )
+        g_star, d2_star = g_new, d2_new
+        if diff < tol:
+            break
+    return g_star, np.sqrt(d2_star)
+
+
+def _align_bulk_smode(
+    S: np.ndarray,
+    Y_lin: np.ndarray,
+    fit_indices: np.ndarray | None = None,
+    seed: int = 42,
+    n_syn_min: int = 200,
+) -> np.ndarray:
+    """CIBERSORTx S-mode-inspired Empirical Bayes cross-platform alignment (zero label access).
+
+    Scales per-sample bulk abundance over signature genes to match `S` column-sum scale,
+    generates synthetic single-cell pseudo-bulk mixtures from `S`, and shifts bulk log2 expression
+    into the single-cell reference location domain via location-only parametric Empirical Bayes
+    (ComBat mean_only), correcting gene-specific cross-platform capture multipliers while
+    preserving biological across-patient variance.
+    """
+    G_s, K_c = S.shape
+    target_sum = float(np.mean(S.sum(axis=0)))
+    row_sums = Y_lin.sum(axis=1, keepdims=True)
+    Y_scaled = np.where(row_sums > 1e-12, Y_lin * (target_sum / np.maximum(row_sums, 1e-12)), Y_lin)
+    idx_f = fit_indices if fit_indices is not None else np.arange(Y_scaled.shape[0])
+    if len(idx_f) < 3 or G_s < 2 or K_c < 2:
+        return Y_scaled
+
+    rng = np.random.default_rng(seed)
+    n_syn = max(len(idx_f), int(n_syn_min))
+    P_syn = rng.dirichlet(np.ones(K_c, dtype=np.float64), size=n_syn)
+    M_syn = (P_syn @ S.T) * np.exp(rng.normal(0.0, 0.10, size=(n_syn, G_s)))
+
+    B_log_all = np.log2(np.clip(Y_scaled, 0.0, None) + 1.0)
+    B_log = B_log_all[idx_f]
+    A_log = np.log2(np.clip(M_syn, 0.0, None) + 1.0)
+    n0, n1 = B_log.shape[0], A_log.shape[0]
+
+    alpha_g = (n0 * B_log.mean(axis=0) + n1 * A_log.mean(axis=0)) / float(n0 + n1)
+    sigma_g = np.vstack([B_log, A_log]).std(axis=0, ddof=1)
+    valid = (
+        np.isfinite(sigma_g)
+        & (sigma_g >= 1e-6)
+        & (B_log.var(axis=0, ddof=1) >= 1e-8)
+        & (A_log.var(axis=0, ddof=1) >= 1e-8)
+    )
+    if int(valid.sum()) < 2:
+        return Y_scaled
+
+    Z0 = (B_log[:, valid] - alpha_g[valid]) / sigma_g[valid]
+    Z1 = (A_log[:, valid] - alpha_g[valid]) / sigma_g[valid]
+    g0, _ = _eb_batch_params(Z0)
+    g1, _ = _eb_batch_params(Z1)
+
+    shift_log = sigma_g[valid] * (g1 - g0)
+    B_adj = B_log_all.copy()
+    B_adj[:, valid] = B_log_all[:, valid] + shift_log[None, :]
+    return np.clip(np.power(2.0, np.clip(B_adj, -5.0, 30.0)) - 1.0, 0.0, None)
 
 
 def estimate_composition(
@@ -282,19 +367,25 @@ def estimate_composition(
     fit_indices: np.ndarray | None = None,
     nu_grid: tuple[float, ...] = (0.25, 0.5, 0.75),
     max_sig_genes: int = 500,
+    s_mode: bool = False,
+    smode_seed: int = 42,
+    n_jobs: int = 1,
 ) -> tuple[np.ndarray, list[str]]:
     """Estimate cellular composition features (N x K) for bulk transcriptomes.
 
     Parameters
     ----------
-    method : {"marker_proxy", "nnls", "nu_svr", "external", "none"}
+    method : {"marker_proxy", "nnls", "nu_svr", "nnls_smode", "nu_svr_smode", "external", "none"}
     exclude_genes : set[str], optional
         Target-panel gene symbols dynamically excluded by exact symbol match to prevent circularity
         (canonicalize HGNC symbols upstream prior to auditing).
     fit_indices : ndarray, optional
-        Training sample indices used for z-standardization in marker_proxy mode.
+        Training sample indices used for z-standardization in marker_proxy mode or S-mode alignment.
     max_sig_genes : int, default 500
         Maximum informative signature genes retained for `nnls`/`nu_svr` via across-compartment spread.
+    s_mode : bool, default False
+        Enable CIBERSORTx S-mode-inspired Empirical Bayes cross-platform alignment (automatically
+        enabled when `method` is `"nnls_smode"` or `"nu_svr_smode"`).
     """
     X = np.asarray(X_bulk, dtype=np.float64)
     excl = {str(g).strip() for g in (exclude_genes or set())}
@@ -328,7 +419,14 @@ def estimate_composition(
             cols.append(Z[:, cidx].mean(axis=1))
         return np.column_stack(cols), comp_names
 
-    if method in ("nnls", "nu_svr"):
+    if method in ("nnls_smode", "nu_svr_smode"):
+        base_method = method[:-6]
+        use_smode = True
+    else:
+        base_method = method
+        use_smode = bool(s_mode)
+
+    if base_method in ("nnls", "nu_svr"):
         if sig_matrix is None:
             raise ValueError(f"method='{method}' requires sig_matrix (genes x compartments DataFrame).")
         comp_names = list(sig_matrix.columns)
@@ -350,6 +448,8 @@ def estimate_composition(
         S = np.clip(S_df.to_numpy(dtype=np.float64), 0.0, None)
         b_idx = np.asarray([g2i[str(g).strip()] for g in cand_genes], dtype=np.int64)
         Y_lin = _to_linear(X[:, b_idx], bulk_is_log2=bulk_is_log2)
+        if use_smode:
+            Y_lin = _align_bulk_smode(S, Y_lin, fit_indices=fit_indices, seed=smode_seed)
         N, K = Y_lin.shape[0], S.shape[1]
         props = np.zeros((N, K), dtype=np.float64)
 
@@ -362,7 +462,7 @@ def estimate_composition(
         S_w = S * gene_w[:, None]
         Y_w = Y_lin * gene_w[None, :]
 
-        if method == "nnls":
+        if base_method == "nnls":
             for i in range(N):
                 w, _ = nnls(S_w, Y_w[i])
                 s = float(w.sum())
@@ -376,20 +476,27 @@ def estimate_composition(
         if not np.isfinite(S_gsd) or S_gsd < 1e-8:
             S_gsd = 1.0
         S_std = (S - S_gmu) / S_gsd
-        n_fallback = 0
-        n_conv_warn = 0
-        for i in range(N):
+
+        def _eval_sample(i: int) -> tuple[np.ndarray, bool, bool]:
             yi = Y_lin[i]
             ymu = float(yi.mean())
             ysd = float(yi.std(ddof=1))
             if not np.isfinite(ysd) or ysd < 1e-8:
-                props[i] = np.full(K, 1.0 / K)
-                n_fallback += 1
-                continue
+                return np.full(K, 1.0 / K), True, False
             y_std = (yi - ymu) / ysd
-            w_i, fell_back, had_cw = _solve_nu_svr_sample(
-                S_std, y_std, S, yi, S_w, Y_w[i], nu_grid=nu_grid
-            )
+            return _solve_nu_svr_sample(S_std, y_std, S, yi, S_w, Y_w[i], nu_grid=nu_grid)
+
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", ConvergenceWarning)
+            if n_jobs and int(n_jobs) > 1 and N > 1:
+                with ThreadPoolExecutor(max_workers=min(int(n_jobs), N)) as ex:
+                    solved = list(ex.map(_eval_sample, range(N)))
+            else:
+                solved = [_eval_sample(i) for i in range(N)]
+
+        n_fallback = 0
+        n_conv_warn = 0
+        for i, (w_i, fell_back, had_cw) in enumerate(solved):
             props[i] = w_i
             if fell_back:
                 n_fallback += 1
@@ -404,4 +511,7 @@ def estimate_composition(
             )
         return props, comp_names
 
-    raise ValueError(f"Unknown composition method: '{method}'. Expected marker_proxy, nnls, nu_svr, external, or none.")
+    raise ValueError(
+        f"Unknown composition method: '{method}'. Expected marker_proxy, nnls, nu_svr, "
+        "nnls_smode, nu_svr_smode, external, or none."
+    )

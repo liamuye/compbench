@@ -1,0 +1,8 @@
+section,target,n_trials_or_panels,mean_obs_dll,fixed_oof_cov_own_mu,nadeau_bengio_cov_own_mu,fixed_oof_cov_grand_mu,nadeau_bengio_cov_grand_mu,fixed_oof_mean_width,nadeau_bengio_mean_width,fixed_oof_lo_gt_0_rate,nadeau_bengio_lo_gt_0_rate,t1_pos_nb,t2_pos_nb,notes
+Simulation_FixedBiology,FixedBio_NoisyProxy_Null,300,0.00041,0.8467,1.0,0.6567,1.0,0.01525,0.03998,0.0567,0.0,-1,-1,"5 fixed biologies x 60 eval trials (oracle=120/bio); mu_range=[-0.0030, 0.0077]"
+Simulation_FixedBiology,FixedBio_NoisyProxy_Alt,300,0.09264,0.8667,0.9967,0.5533,0.8667,0.06851,0.14223,0.91,0.7133,-1,-1,"5 fixed biologies x 60 eval trials (oracle=120/bio); mu_range=[0.0328, 0.1431]"
+RealCohort_NadeauBengio,UC_GSE193677_rnaseq_colon,20,0.05689,,,,,,0.10548,,0.55,11,0,"20x5 CV B=1000 marker_proxy equal_weight_l2; T1_min_q=0.0050, T2_min_q=0.9361"
+RealCohort_NadeauBengio,UC_GSE193677_rnaseq_rectum,20,0.0675,,,,,,0.12692,,0.45,9,0,"20x5 CV B=1000 marker_proxy equal_weight_l2; T1_min_q=0.0200, T2_min_q=1.0000"
+RealCohort_NadeauBengio,Psoriasis_GSE121212_rnaseq,10,0.03349,,,,,,0.11774,,0.1,0,0,"20x5 CV B=1000 marker_proxy equal_weight_l2; T1_min_q=0.0300, T2_min_q=0.9890"
+RealCohort_NadeauBengio,ControlA_GSE193677_sex,3,-0.00219,,,,,,0.0315,,0.3333,1,1,"20x5 CV B=1000 marker_proxy equal_weight_l2; T1_min_q=0.0030, T2_min_q=0.0030"
+RealCohort_NadeauBengio,ControlB_GSE121212_pso_vs_ad,3,0.11011,,,,,,0.29839,,0.3333,1,0,"20x5 CV B=1000 marker_proxy equal_weight_l2; T1_min_q=0.0030, T2_min_q=0.7502"

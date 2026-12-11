@@ -9,7 +9,7 @@ Provides four integrated modules:
 
 __version__ = "1.0.0"
 
-from .benchmark import run_composition_benchmark, run_full_audit
+from .benchmark import run_composition_benchmark, run_frozen_external_transfer, run_full_audit
 from .deconv import build_signature_matrix_from_h5ad, estimate_composition
 from .hygiene import (
     check_batch_label_confounding,
@@ -35,6 +35,7 @@ from .stats import (
     fast_auc_batch,
     logloss,
     logloss_batch,
+    nadeau_bengio_cv_ci,
     orthogonal_spikein_calibration,
     patient_clustered_bootstrap_ci,
 )
@@ -42,7 +43,9 @@ from .stats import (
 __all__ = [
     "__version__",
     "run_composition_benchmark",
+    "run_frozen_external_transfer",
     "run_full_audit",
+    "nadeau_bengio_cv_ci",
     "build_signature_matrix_from_h5ad",
     "estimate_composition",
     "check_cel_md5_duplicates",

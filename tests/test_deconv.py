@@ -215,3 +215,48 @@ def test_h5ad_excludes_housekeeping_markers_and_nnls_warns_on_centered_matrix(tm
         estimate_composition(X_centered, genes, method="nnls", sig_matrix=sig_df[comp_names], bulk_is_log2=True)
     assert any("Negative log2 bulk values" in str(w.message) for w in w_rec)
 
+
+def test_smode_cross_platform_alignment_and_target_exclusion():
+    rng = np.random.default_rng(909)
+    n_genes, n_comp = 150, 3
+    genes = [f"SG{i}" for i in range(n_genes)]
+    comp_names = ["epithelium", "immune", "fibroblast"]
+    S = rng.uniform(0.5, 2.0, size=(n_genes, n_comp))
+    for k in range(n_comp):
+        S[k * 50 : (k + 1) * 50, k] += rng.uniform(25.0, 50.0, size=50)
+    sig_df = pd.DataFrame(S, index=genes, columns=comp_names)
+
+    true_props = rng.dirichlet(np.ones(n_comp), size=60)
+    Y_clean = true_props @ S.T + rng.uniform(0.0, 1.0, size=(60, n_genes))
+    # Inject strong gene-specific cross-platform capture bias (up to ~16x multiplicative shift)
+    platform_mult = np.power(2.0, rng.normal(0.0, 1.5, size=(1, n_genes)))
+    Y_distorted_log2 = np.log2(np.clip(Y_clean * platform_mult, 0.0, None) + 1.0)
+
+    p_raw, _ = estimate_composition(Y_distorted_log2, genes, method="nnls", sig_matrix=sig_df, bulk_is_log2=True)
+    p_sm_nnls, _ = estimate_composition(
+        Y_distorted_log2, genes, method="nnls_smode", sig_matrix=sig_df, bulk_is_log2=True, smode_seed=42
+    )
+    p_sm_svr, _ = estimate_composition(
+        Y_distorted_log2, genes, method="nu_svr_smode", sig_matrix=sig_df, bulk_is_log2=True, smode_seed=42
+    )
+    corr_raw = np.median([np.corrcoef(true_props[:, k], p_raw[:, k])[0, 1] for k in range(n_comp)])
+    corr_sm_nnls = np.median([np.corrcoef(true_props[:, k], p_sm_nnls[:, k])[0, 1] for k in range(n_comp)])
+    corr_sm_svr = np.median([np.corrcoef(true_props[:, k], p_sm_svr[:, k])[0, 1] for k in range(n_comp)])
+    assert corr_sm_nnls > 0.85 and corr_sm_nnls > corr_raw, f"S-mode NNLS did not improve: {corr_raw:.3f} -> {corr_sm_nnls:.3f}"
+    assert corr_sm_svr > 0.85, f"S-mode nu-SVR failed recovery: {corr_sm_svr:.3f}"
+    assert np.allclose(p_sm_nnls.sum(axis=1), 1.0, atol=1e-6)
+    assert np.allclose(p_sm_svr.sum(axis=1), 1.0, atol=1e-6)
+
+    # Target-gene exclusion invariance: corrupting excluded genes must have zero effect on S-mode output
+    excl = {"SG0", "SG1", "SG50"}
+    Y_corrupt = Y_distorted_log2.copy()
+    Y_corrupt[:, [0, 1, 50]] = 25.0
+    p_a, _ = estimate_composition(
+        Y_distorted_log2, genes, method="nnls_smode", sig_matrix=sig_df, exclude_genes=excl, bulk_is_log2=True, smode_seed=42
+    )
+    p_b, _ = estimate_composition(
+        Y_corrupt, genes, method="nnls_smode", sig_matrix=sig_df, exclude_genes=excl, bulk_is_log2=True, smode_seed=42
+    )
+    assert np.allclose(p_a, p_b, atol=1e-12)
+
+

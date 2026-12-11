@@ -18,7 +18,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 from scipy.stats import beta as beta_dist
-from scipy.stats import norm, rankdata
+from scipy.stats import norm, rankdata, t as t_dist
 
 warnings.filterwarnings("ignore", category=RuntimeWarning)
 EPS = 1e-9
@@ -222,6 +222,62 @@ def patient_clustered_bootstrap_ci(
         "ci_hi_dll": float(np.quantile(boot_dll, hi_q)),
         "ci_lo_dauc": float(np.quantile(valid_auc, lo_q)) if valid_auc.size else float("nan"),
         "ci_hi_dauc": float(np.quantile(valid_auc, hi_q)) if valid_auc.size else float("nan"),
+    }
+
+
+def nadeau_bengio_cv_ci(
+    fold_dlls: np.ndarray,
+    fold_daucs: np.ndarray,
+    obs_dll: float,
+    obs_dauc: float,
+    alpha: float = 0.05,
+) -> dict[str, float]:
+    """Training-overlap-corrected repeated K-fold CV confidence interval (Nadeau & Bengio 2003).
+
+    Inflates repeat-averaged within-repeat fold variance by `(1/K + 1/(K - 1))` to account for
+    shared training donors across CV folds and uses Student-t critical values with `df = K - 1`.
+    """
+    fdll = np.atleast_2d(np.asarray(fold_dlls, dtype=np.float64))
+    fdauc = np.atleast_2d(np.asarray(fold_daucs, dtype=np.float64))
+    k_folds = fdll.shape[1]
+    if k_folds < 2:
+        return {
+            "ci_lo_dll": float("nan"),
+            "ci_hi_dll": float("nan"),
+            "ci_lo_dauc": float("nan"),
+            "ci_hi_dauc": float("nan"),
+        }
+
+    def _mean_within_var(mat: np.ndarray) -> float:
+        vs = []
+        for row in mat:
+            fin = row[np.isfinite(row)]
+            if fin.size >= 2:
+                vs.append(float(np.var(fin, ddof=1)))
+        return float(np.mean(vs)) if vs else float("nan")
+
+    s2_dll = _mean_within_var(fdll)
+    s2_dauc = _mean_within_var(fdauc)
+    factor = (1.0 / float(k_folds)) + (1.0 / float(k_folds - 1))
+    crit = float(t_dist.ppf(1.0 - alpha / 2.0, df=k_folds - 1))
+
+    if np.isfinite(s2_dll) and np.isfinite(obs_dll):
+        se_dll = float(np.sqrt(max(factor * s2_dll, 0.0)))
+        lo_dll, hi_dll = float(obs_dll - crit * se_dll), float(obs_dll + crit * se_dll)
+    else:
+        lo_dll, hi_dll = float("nan"), float("nan")
+
+    if np.isfinite(s2_dauc) and np.isfinite(obs_dauc):
+        se_dauc = float(np.sqrt(max(factor * s2_dauc, 0.0)))
+        lo_dauc, hi_dauc = float(obs_dauc - crit * se_dauc), float(obs_dauc + crit * se_dauc)
+    else:
+        lo_dauc, hi_dauc = float("nan"), float("nan")
+
+    return {
+        "ci_lo_dll": lo_dll,
+        "ci_hi_dll": hi_dll,
+        "ci_lo_dauc": lo_dauc,
+        "ci_hi_dauc": hi_dauc,
     }
 
 

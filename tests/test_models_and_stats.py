@@ -298,3 +298,89 @@ def test_bh_budget_warning_and_spikein_80pct_crossings():
     assert cross_df["maxdet"].between(0.0, 1.0).all()
 
 
+def test_nadeau_bengio_ci_method_in_benchmark():
+    X, genes, y, pat, markers, panels, _ = _make_synth_data(seed=707)
+    df_oof = run_composition_benchmark(
+        X, genes, y, pat, panels,
+        compartment_markers=markers,
+        deconv_method="marker_proxy",
+        evaluator="equal_weight_l2",
+        null_designs=("fixed",),
+        baselines=("multi_d",),
+        B=40, n_repeats=5, n_folds=5, n_boot=150, ci_method="fixed_oof", seed=17,
+    ).set_index("panel_id")
+    df_nb1 = run_composition_benchmark(
+        X, genes, y, pat, panels,
+        compartment_markers=markers,
+        deconv_method="marker_proxy",
+        evaluator="equal_weight_l2",
+        null_designs=("fixed",),
+        baselines=("multi_d",),
+        B=40, n_repeats=5, n_folds=5, n_boot=0, ci_method="nadeau_bengio", seed=17,
+    ).set_index("panel_id")
+    df_nb2 = run_composition_benchmark(
+        X, genes, y, pat, panels,
+        compartment_markers=markers,
+        deconv_method="marker_proxy",
+        evaluator="equal_weight_l2",
+        null_designs=("fixed",),
+        baselines=("multi_d",),
+        B=40, n_repeats=5, n_folds=5, n_boot=0, ci_method="nadeau_bengio", seed=17,
+    ).set_index("panel_id")
+    assert np.allclose(df_oof["obs_dll"], df_nb1["obs_dll"], atol=1e-12)
+    assert np.allclose(df_nb1["ci_lo_dll"], df_nb2["ci_lo_dll"], atol=1e-12)
+    assert np.all(np.isfinite(df_nb1["ci_lo_dll"])) and np.all(np.isfinite(df_nb1["ci_hi_dll"]))
+    w_oof = (df_oof["ci_hi_dll"] - df_oof["ci_lo_dll"]).mean()
+    w_nb = (df_nb1["ci_hi_dll"] - df_nb1["ci_lo_dll"]).mean()
+    assert w_nb > w_oof, f"Expected Nadeau-Bengio CI to widen over fixed_oof: {w_nb:.4f} vs {w_oof:.4f}"
+
+
+def test_frozen_external_transfer_zero_leakage_and_power():
+    from compbench.benchmark import run_frozen_external_transfer
+
+    def _gen_pair(rng: np.random.Generator, W_c: np.ndarray, N: int, shift_platform: float = 0.0):
+        y = np.array([1] * (N // 2) + [0] * (N - N // 2))
+        rng.shuffle(y)
+        C = y[:, None] * np.array([[1.2, 0.9, -1.0, 0.4, 0.3]]) + rng.normal(0.0, 0.8, size=(N, 5))
+        X = C @ W_c + rng.normal(0.0, 1.0, size=(N, W_c.shape[1])) + shift_platform
+        # Inject strong composition-orthogonal signal in genes 60..65 (TrueP)
+        A = np.column_stack([np.ones(N), C])
+        yo = y.astype(float) - A @ np.linalg.lstsq(A, y.astype(float), rcond=None)[0]
+        yo = (yo - yo.mean()) / max(float(yo.std(ddof=1)), 1e-8)
+        X[:, 60:66] += 1.4 * yo[:, None]
+        return X, y
+
+    rng0 = np.random.default_rng(818)
+    G = 260
+    W_c = rng0.normal(0.0, 0.65, size=(5, G))
+    for k in range(5):
+        W_c[:, k * 10 : (k + 1) * 10] = 0.05
+        W_c[k, k * 10 : (k + 1) * 10] = 2.5
+    genes = [f"G{i}" for i in range(G)]
+    markers = {f"c{k}": genes[k * 10 : (k + 1) * 10] for k in range(5)}
+    panels = {"NullP": genes[50:56], "TrueP": genes[60:66]}
+
+    X_d, y_d = _gen_pair(np.random.default_rng(101), W_c, N=180, shift_platform=0.0)
+    X_e, y_e = _gen_pair(np.random.default_rng(202), W_c, N=60, shift_platform=3.5)
+
+    df = run_frozen_external_transfer(
+        X_d, genes, y_d, X_e, genes, y_e, panels,
+        compartment_markers=markers, deconv_method="marker_proxy",
+        B=120, n_bins=10, lam=1.0, n_boot=200, seed=42,
+    )
+    sub_f = df[df["null_design"] == "frozen_discovery"].set_index("panel_id")
+    assert bool(sub_f.loc["TrueP", "positive_primary"]) is True
+    assert bool(sub_f.loc["NullP", "positive_primary"]) is False
+
+    # Zero external label leakage proof: flipping y_e -> 1 - y_e must invert AUC exactly (1 - AUC)
+    df_flip = run_frozen_external_transfer(
+        X_d, genes, y_d, X_e, genes, 1 - y_e, panels,
+        compartment_markers=markers, deconv_method="marker_proxy",
+        B=120, n_bins=10, lam=1.0, n_boot=50, seed=42,
+    )
+    sub_ff = df_flip[df_flip["null_design"] == "frozen_discovery"].set_index("panel_id")
+    assert np.allclose(sub_f["base_auc"], 1.0 - sub_ff["base_auc"], atol=1e-12)
+    assert np.allclose(sub_f["standalone_ext_auc"], 1.0 - sub_ff["standalone_ext_auc"], atol=1e-12)
+
+
+
