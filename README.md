@@ -144,4 +144,4 @@ Note: `pytest`, `compbench demo`, `docs/`, `app/`, and Tier 1 scripts (`00`, `06
 
 Released under the MIT License (see [LICENSE](LICENSE)).
 
-> Liu M, Jiao M, Chen L, Ma Z, Kang Q. *CompBench: Auditing Cellular-Composition Confounding and Random-Null Calibration in Bulk Transcriptomic Signatures Using Single-Cell References.* (2026). Software release `v1.0.0`.
+> Liu M, Jiao M, Chen L, Ma Z, Zhou L, Kang Q. *CompBench: Auditing Cellular-Composition Confounding and Random-Null Calibration in Bulk Transcriptomic Signatures Using Single-Cell References.* (2026). Software release `v1.0.0`.
