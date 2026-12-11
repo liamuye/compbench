@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Stage 04 Upgrades: Built-In S-Mode Deconvolution, Oral External Bulk RNA-seq Frozen Transfer,
-and Fixed-Biology Nadeau-Bengio Confidence Interval Calibration (Supplementary Table S10f).
+"""Sensitivity 6: Built-In S-Mode Deconvolution, Oral External Bulk RNA-seq Frozen Transfer,
+and Fixed-Biology Nadeau-Bengio Confidence Interval Calibration (Supplementary Tables S10f1-S10f3).
 
 Outputs (all inside repository):
   - data/processed/gse173078_oral_rnaseq.npz (n=24: 12 Periodontitis vs 12 Healthy)
@@ -720,7 +720,7 @@ def main() -> None:
         run_module2_smode_deconv(alias_map)
     if "3" in only:
         run_module3_ci_calibration(alias_map)
-    print(f"\nSelected Stage 04 modules ({sorted(only)}) completed in {time.time() - t0:.1f} s.")
+    print(f"\nSelected Sensitivity 6 modules ({sorted(only)}) completed in {time.time() - t0:.1f} s.")
 
 
 if __name__ == "__main__":

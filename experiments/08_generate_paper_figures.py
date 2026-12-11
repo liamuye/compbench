@@ -2159,7 +2159,7 @@ def make_fig_s2() -> None:
 
 
 if __name__ == "__main__":
-    print("Generating De-AI Publication Figures (Fig1-Fig6, FigS1-FigS2 | 180 mm | 600 dpi PNG)...")
+    print("Generating CompBench Publication Figures (Fig1-Fig6, FigS1-FigS2 | 180 mm | 600 dpi PNG)...")
     make_fig1()
     make_fig2()
     make_fig3()
@@ -2168,4 +2168,4 @@ if __name__ == "__main__":
     make_fig6()
     make_fig_s1()
     make_fig_s2()
-    print("All 8 de-AI publication figures (32 files: PDF/SVG/PNG/TIF) generated successfully!")
+    print("All 8 publication figures (32 files: PDF/SVG/PNG/TIF) generated successfully!")

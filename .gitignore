@@ -22,7 +22,7 @@ data/oral_ext_raw/
 results/demo_run/
 results/demo_final/
 
-# Internal peer-review, de-AI audit, and visual QA workspaces (never publish)
+# Local review and temporary QA workspaces
 review_*/
 
 # Journal submission drafts, cover letters, and internal manuscript builders

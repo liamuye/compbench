@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Stage 03 Supplementary Sensitivity, Residual-Correlation, Cross-Atlas & Robustness Suite.
+"""Supplementary Sensitivity, Residual-Correlation, Cross-Atlas & Robustness Suite.
 
-Pre-specified post-Stage 02 supplementary analyses (see review_stage03/ANALYSIS_PLAN.md):
+Supplementary sensitivity and robustness analyses:
   S3-A1: Conditional residual inter-gene correlation (rho_cond) diagnostics across all 6 arms + Controls A/B,
          plus greedy correlation-matched Track 2 sensitivity on external UC Colon, UC Rectum, Skin GSE121212,
          and Control B (PSO vs AD, N=55).
@@ -881,7 +881,7 @@ def run_s3_a4(data: dict) -> tuple[pd.DataFrame, pd.DataFrame]:
 def main():
     t_all = time.time()
     print(
-        f"CompBench Stage 03 Sensitivity & Robustness Suite | compbench={compbench.__version__} | "
+        f"CompBench Sensitivity & Robustness Suite | compbench={compbench.__version__} | "
         f"python={platform.python_version()} | numpy={np.__version__} | scipy={scipy.__version__} | "
         f"pandas={pd.__version__} | sklearn={sklearn.__version__}"
     )
@@ -890,7 +890,7 @@ def main():
     run_s3_a2(data)
     run_s3_a3(data)
     run_s3_a4(data)
-    print(f"\nALL STAGE 03 SENSITIVITY & ROBUSTNESS ANALYSES COMPLETED in {time.time() - t_all:.1f}s!")
+    print(f"\nALL SENSITIVITY & ROBUSTNESS ANALYSES COMPLETED in {time.time() - t_all:.1f}s!")
 
 
 if __name__ == "__main__":

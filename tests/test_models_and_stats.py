@@ -372,7 +372,7 @@ def test_frozen_external_transfer_zero_leakage_and_power():
     assert bool(sub_f.loc["TrueP", "positive_primary"]) is True
     assert bool(sub_f.loc["NullP", "positive_primary"]) is False
 
-    # Zero external label leakage proof: flipping y_e -> 1 - y_e must invert AUC exactly (1 - AUC)
+    # Rank-order symmetry check: flipping y_e -> 1 - y_e inverts external ROC AUC exactly (1 - AUC)
     df_flip = run_frozen_external_transfer(
         X_d, genes, y_d, X_e, genes, 1 - y_e, panels,
         compartment_markers=markers, deconv_method="marker_proxy",

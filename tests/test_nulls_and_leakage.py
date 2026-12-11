@@ -33,7 +33,7 @@ def test_frozen_discovery_bins_bitwise_invariant_to_eval_labels():
     bg = np.arange(30, 300, dtype=np.int32)
     panel = genes[:6]
 
-    # Call twice with same discovery_abs_t — does not even accept eval labels, proving zero eval-label touch
+    # Deterministic seed reproducibility of frozen_discovery draws (function does not accept eval labels)
     draw1 = draw_frozen_discovery_panels(disc_t, genes, bg, panel, B=200, n_bins=10, seed=99)
     draw2 = draw_frozen_discovery_panels(disc_t, genes, bg, panel, B=200, n_bins=10, seed=99)
     assert draw1.shape == (200, 6)
